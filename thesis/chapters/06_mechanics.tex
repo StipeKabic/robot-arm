@@ -32,13 +32,67 @@ The forearm is a tube of $130\times5$\,mm. A round tube is right here because J4
 
 The wrist body is a U-shaped part of EN AW-7075. The J5 motor lies across the arm and drives the CSG-25 unit through a toothed belt under a cover. The J6 unit holds the last motor and a CSG-17 with the tool flange. The distance from the J5 axis to the flange is 150\,mm. The tool flange follows ISO 9409-1-63-4-M6 \cite{iso9409} with a centring bore and a locating hole.
 
+\section{Bearings}\label{sec:bearings}
+Every joint of the arm turns on one bearing, the output bearing of its reducer. The RV-N reducers of J1 to J3 have two angular contact ball bearings between case and output flange, preloaded by Nabtesco. The CSG-2UH units of J4 to J6 have one cross roller bearing that carries axial force, radial force and tilting moment together \cite{rvn2,csg}. The only other bearings in the arm are the two ball bearings of the J5 input shaft and the bearings inside the motors. \Cref{tab:bearinglist} lists them all.
+
+\begin{table}[htbp]\centering\caption{All bearings of the arm.}\label{tab:bearinglist}
+\footnotesize\begin{tabular}{@{}l>{\raggedright}p{36mm}>{\raggedright}p{50mm}l@{}}
+\toprule
+Joint & Place & Bearing & Check \\
+\midrule
+J1, J2, J3 & output of RV-60N, RV-125N, RV-42N & two angular contact ball bearings, part of the reducer & \cref{tab:brg_rv} \\
+J4, J5 & output of CSG-25-2UH & cross roller bearing, $d_p=62$\,mm, part of the unit & \cref{tab:brg_csg} \\
+J6 & output of CSG-17-2UH & cross roller bearing, $d_p=43$\,mm, part of the unit & \cref{tab:brg_csg} \\
+J5 & input shaft KR-503 in housing KR-502 & $2\times$ SKF 6001-2RS1 (C-131) & \cref{sec:belt5} \\
+all & servomotors & AM802x: 6001 on the A side; AM804x: 6204 on the A side; fixed bearing on the B side \cite{am8000} & Beckhoff, see below \\
+\bottomrule
+\end{tabular}\end{table}
+
+I did not add separate joint bearings next to the reducers. A second bearing beside a preloaded one makes the support statically indeterminate. The two would share the load according to errors of a few micrometres in the bores, and the reducer bearing would see loads that nobody calculated. The integral bearings are also the lightest solution, which matters with \V{m.armres}\,kg left in the mass budget. The cost of the choice is that the bearing check must be done properly, because no second bearing takes over if it is wrong.
+
+\subsection{Loads at the bearing}
+The loads come from the same joint wrenches as the screws in \cref{sec:bolts}: every sample of the reference duty and of the peak moves. For each sample I split the wrench into the axial force $F_a$, the radial force $F_r$, the torque about the axis and the tilting moment $M$. The torque goes through the gears and does not load the bearing. The tilting moment depends on the point where it is taken, and each maker prescribes that point:
+\begin{itemize}
+\item Nabtesco takes the moment $M=W_1(\ell+b-a)+W_2\ell_2$ about a point $b-a$ behind the output mounting face \cite[p.~29]{rvn2}. Here $W_1$ is the radial and $W_2$ the axial load, and $a$ and $b$ are catalogue dimensions of the main bearing \cite[p.~38]{rvn2}.
+\item Harmonic Drive takes it about the centre of the cross roller bearing, which lies $R$ behind the output face \cite[p.~16]{csg}.
+\end{itemize}
+The program moves every wrench along the joint axis to that point. The output faces come from the CAD model.
+
+\subsection{Cycloidal reducers J1 to J3}
+Nabtesco gives no life for the main bearing alone. The rated life of the reducer in \cref{ch:drive} includes it, and the bearing is checked against limits. The tilting moment must stay below $M_{O1}$ in the duty and below $M_{O2}$ in the peak moves. The axial force must lie inside the allowable moment diagram \cite[p.~33]{rvn2}, which allows less thrust as the moment grows. The radial force must stay below $W_r$ \cite[p.~9]{rvn2}. For the peak moves I read the diagram at half the moment, because $M_{O2}$ is twice $M_{O1}$ for every size.
+\tabfloat{brg_rv}{Main bearings of the RV-N reducers. $M$ is the largest tilting moment at the Nabtesco reference point, $F_a$ and $F_r$ are the largest forces of duty and peak moves.}
+
+J1 is the only one with a real load. It carries the whole arm and sits \V{brg.j1u} of the way to its limit, which matches the screening value of \cref{tab:util}. The diagram never binds. The axial forces are small against what the bearings are built for.
+
+\subsection{Strain wave units J4 to J6}
+Harmonic Drive gives a full life calculation for the cross roller bearing \cite[pp.~32--35]{csg}. The mean loads are weighted with the speed and time of each sample,
+\begin{equation}F_{r,av}=\left(\frac{\sum|n_k|t_k|F_{r,k}|^{10/3}}{\sum|n_k|t_k}\right)^{3/10},\end{equation}
+and the same for $F_{a,av}$ and $M_{av}$. The mean speed $n_{av}$ counts the pauses of the duty. With these,
+\begin{equation}P_c=x\left(F_{r,av}+\frac{2M_{av}}{d_p}\right)+y\,F_{a,av},\qquad L_{10}=\frac{10^6}{60\,n_{av}}\left(\frac{C}{f_wP_c}\right)^{10/3},\end{equation}
+with $x=1$ and $y=0.45$ while $F_{a,av}/(F_{r,av}+2M_{av}/d_p)\leq1.5$, which holds on all three axes. I use the load factor $f_w=\V{brg.fw}$, the upper end of the range for normal operation, because the arm has a weak first mode (\cref{ch:struct}). The static check uses the largest load of all samples,
+\begin{equation}P_0=F_r+\frac{2M}{d_p}+0.44\,F_a,\qquad f_s=\frac{C_0}{P_0}\geq\V{brg.fsmin}.\end{equation}
+Harmonic Drive asks for $f_s\geq2$ under vibration and $f_s\geq1.5$ for normal operation. The table also compares the tilting moment of the duty with the permissible moment $M$ of the unit, which comes from the deflection of the flexspline and not from the bearing.
+\tabfloat{brg_csg}{Cross roller bearings of the CSG-2UH units, $f_w=\V{brg.fw}$. $M/M_{\mathrm{perm}}$ is the tilting moment of the duty divided by the permissible moment of the unit.}
+
+All bearings pass. The largest utilisation of all six output bearings is \V{brg.umax}. J4 and J6 have the least reserve. J4 has the shortest life relative to its rating, \V{brg.j4L}\,h against the 20{,}000\,h of the requirement, with a static safety of \V{brg.j4fs}. J6 has a life of \V{brg.j6L}\,h and the smallest static safety, \V{brg.j6fs}, which comes from the peak moves.
+
+J4 also showed an error in the drive selection. The selection in \cref{ch:drive} measured the tilting moment at the joint point, and for J4 that point is the wrist centre, \V{brg.j4dist}\,mm in front of the bearing. It found \V{brg.j4old}\,Nm. At the bearing centre the moment of the duty is \V{brg.j4M}\,Nm, which is \V{brg.j4u} of the permissible moment of the CSG-25. The selection still holds, because the next smaller unit, the CSG-20 with a permissible moment of 91\,Nm, would fail by a wide margin. But J4 has less reserve than the selection showed. \Cref{tab:util} now carries the values of this section. Under this moment the J4 bearing tilts by \V{brg.j4tilt} arcminutes. The stiffness model of \cref{ch:struct} already contains this compliance through the tilting stiffness of the unit.
+
+Harmonic Drive warns that oscillating moves of less than 5\dg\ can cause fretting in the cross roller bearing \cite[p.~34]{csg}. The smallest move of the reference duty is \V{brg.oscmin}\dg. Camera work often holds a position for a long time with small corrections, so the maintenance plan asks for one move of each wrist axis through at least 90\dg\ per shift.
+
+\subsection{J5 input shaft}\label{sec:belt5}
+The J5 input shaft carries the belt pulley and the wave generator. Two deep groove ball bearings 6001-2RS1 hold it in the housing KR-502. The radial load is the belt preload and pull, \V{brg.fr5}\,N on the more loaded bearing. The wave generator pushes axially with $F_{AX}=2T/D\cdot\mu\tan20^\circ$ \cite[p.~39]{csg}, at most \V{brg.fax}\,N. The CSG-2UH absorbs this force inside the unit, but I put it on the shaft bearings as a bound. Its ratio to the radial load is \V{brg.ratio}, below 0.19, the smallest limit $e$ of ISO 281, so the equivalent load equals the radial load. The life of \V{belt.life}\,h from \cref{ch:drive} therefore stands.
+
+\subsection{Motor bearings}
+The motors have their own bearings, rated by Beckhoff for 30{,}000 operating hours when the shaft loads stay inside their force diagram \cite{am8000}. On the wrist the motor shafts carry only the wave generator or the belt pulley. On J1 to J3 the pinion sits on the motor shaft and meshes with the spur gears of the reducer, as Nabtesco intends \cite[p.~42]{rvn2}. When several spur gears are spaced evenly around the pinion, their radial forces cancel. The catalogue does not say how many spur gears each size has, and Beckhoff publishes force diagrams only for two example motors. The net radial load on the motor shafts of J1 to J3 is therefore an open point. Nabtesco must confirm the mesh arrangement, and the Beckhoff load calculator must confirm the motor bearings, before the drives are ordered. A single mesh would put up to \V{brg.ftpin}\,kN on the J2 motor shaft, which would need a support bearing on the pinion shaft.
+
 \section{Mechanical stops}\label{sec:stopdesign}
 Every axis has a mechanical stop. On J1 to J3 the stop is a pair of posts with aluminium tubes that crush axially. On J4 to J6 a hardened pin meets a polyurethane pad. The sizing is in \cref{sec:hard}.
 
 The stop of J2 is a good example of what a drawing does not show. In the first version a block on top of the turret should have caught a lug on the shoulder hub. Section views looked fine. The exact range check of \cref{sec:range} then moved the solids against each other and found that the box of the upper arm would hit this block between 20\dg\ and 153\dg, in the middle of the working range. The new stop sits at the bottom of the turret, where the arm passes only at the ends of its travel (\cref{fig:stop}).
 \begin{figure}[htbp]\centering\includegraphics[width=.46\linewidth]{stop_cut}\hfill\includegraphics[width=.46\linewidth]{stop_outer}\caption{Mechanical stop of J2 at $-47$\dg. Left, a section with the finger of the upper arm, the two crush tubes and the fixed wedge. Right, the same pose from outside.}\label{fig:stop}\end{figure}
 
-\section{Bolted joints}
+\section{Bolted joints}\label{sec:bolts}
 All 24 screw groups are calculated with VDI 2230-1 \cite{vdi2230}. The loads are the joint wrenches of every sample of the duty and the peak moves, moved to the bolt plane. For a bolt circle of diameter $D_p$ with $n$ screws, the working load and the clamp load needed against slip are
 \begin{equation}F_A=\frac{4M_b}{nD_p}+\frac{|F_a|}{n},\qquad F_K=\frac{1}{n\mu}\left(\frac{2|M_t|}{D_p}+F_q\right),\end{equation}
 and the safety against slip includes the scatter of tightening $\alpha_A=1.4$ and the loss by embedding $F_Z$,

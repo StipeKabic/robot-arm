@@ -11,11 +11,14 @@ The controller, the simulation and the safety concept show that the mechanical d
 \section{What I would do differently}
 I designed the mechanical stops late, when all other parts existed. They then had to fit into gaps, and three of the faults in \cref{tab:faults} come from this. A stop needs space, force paths and a joint range, and it belongs in the first sketch.
 
+The bearings were checked too late as well. The drive selection screened the tilting moment at the joint point, and the separate bearing check of \cref{sec:bearings} found that this underestimated J4 by a factor of three. The unit still passes, but a check at the right point belongs in the selection loop.
+
 I also trusted the beam model for too long. A coarse finite element model of the hubs would have taken an hour and saved a redesign.
 
 \section{Next steps}
 \begin{enumerate}
 \item Quotations and confirmation of the marked supplier data.
+\item Confirmation from Nabtesco and Beckhoff of the radial load that the pinions of J1 to J3 put on the motor bearings (\cref{sec:bearings}).
 \item A test rig for one crush tube and one welded hub, before the full arm is ordered.
 \item The prototype and the first three tests of \cref{ch:ver}.
 \item The remaining tests, corrections, and the conformity assessment by the manufacturer.

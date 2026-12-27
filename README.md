@@ -56,7 +56,7 @@ The run takes about 10 minutes. `sh control/build.sh` alone builds the controlle
 
 1. Confirm the assumptions with the client: payload centre of gravity, duty cycle, joint ranges, and which parts count as arm mass.
 2. Get quotations. The cost of about 73,900 EUR is my estimate and can be off by 30 %.
-3. Have the suppliers confirm the marked data: exact reducer ratios, B10d and PFH values, the order codes and fuses marked in the parts list.
+3. Have the suppliers confirm the marked data: exact reducer ratios, B10d and PFH values, the order codes and fuses marked in the parts list. Nabtesco and Beckhoff must also confirm the radial load that the J1 to J3 pinions put on the motor bearings (thesis section 6.6.5).
 4. A machinery safety engineer must check the safety file against the full text of ISO 10218-1:2025 and Regulation (EU) 2023/1230. I worked from public summaries of both.
 5. Write the TwinSAFE program and compile `control/twincat/KrModule.cpp`. That file has never been compiled.
 6. Test one crush tube and one welded hub before the arm is ordered. Then run the test plan.
