@@ -1,0 +1,34 @@
+\chapter{Brakes, stopping and energy}\label{ch:stop}
+\section{Why two brakes}
+A motor brake is made to hold. Beckhoff states in the manual of the AM8000 series that the holding brakes alone are not approved for the protection of persons, and limits them to 2,000 emergency stops \cite{am8000}. On J1 to J3 a failed brake would let more than 60\,kg fall or swing. These axes therefore have a second brake on the input shaft, a spring-applied BFK458 of INTORQ \cite{bfk}. Its control is separate from the motor brake. Each brake alone can hold the stretched arm with payload. For J2 the external brake has \V{hold.j2ext} times and the motor brake \V{hold.j2mot} times the static torque.
+
+Both brakes sit on the input side. A broken pinion or a broken reducer would disconnect them from the arm. The catalogue life of the reducers, the oversized pinion and the inspection plan are the answer to that. A brake on the output side of J2 would weigh more than 15\,kg.
+
+\section{Stop categories}
+IEC 60204-1 \cite{iec60204} defines the categories. Category 1 brings the machine to rest under control and then removes the power. The controller does this by slowing down the clock of the running path, so the arm stays on the programmed path while it stops. The ramp lasts 0.60\,s plus one jerk time. A timer in the safety controller removes the power after 0.90\,s whether the controller has finished or not.
+
+Category 0 removes the power at once, and the brakes do the work. The external brakes close first and the motor brakes about 0.1\,s later, because closing both together would load the reducers more than needed. The J6 brake waits 0.5\,s, since its full torque would exceed the momentary limit of the small CSG-17.
+\tabfloat{stopping}{Stopping time, angle and path at full speed for the worst inertia and gravity. These are calculated upper bounds with a reaction time of 20 to 30\,ms.}
+
+The angles in \cref{tab:stopping} are large. At 169\dg/s the base turns by \V{st1.j1}\dg\ before it rests, and the camera travels more than two metres. ISO 10218-1 asks the manufacturer to state these values, and they go into the safety distances of \cref{ch:safety}. They also explain why the software limits alone cannot protect the machine.
+\figfloat{.98}{stops}{Joint speed during stops from full speed, from the simulation with elastic joints.}
+
+\section{Mechanical stops}\label{sec:hard}
+If everything else fails, the mechanical stop must take the energy
+\begin{equation}E_j=\tfrac12\left(M_{jj,\max}+J_{R,j}\right)\dot q_{\max,j}^2 .\end{equation}
+The rotor inertia is on the wrong side of the reducer. When the arm hits a stop, the rotor wants to keep turning, and its share of the energy passes through the teeth. A stiff stop would break the reducer while the arm looks fine. The stop therefore has to be a force limiter. An aluminium tube that folds axially gives a nearly constant force, which Alexander \cite{alexander} estimated as
+\begin{equation}F=6\,\sigma_0\,t^{3/2}\sqrt{D} .\end{equation}
+With a flow stress of 150\,MPa for EN AW-6060-T4 the tubes were sized so that the torque at the joint stays below the momentary torque $T_{S2}$ of the reducer, and the stroke stays below 72\,\% of the tube length.
+\tabfloat{hardstops}{Mechanical stops at full speed. Torque and stroke include the scatter of the crush force of 7\,\% and of the pad stiffness of 10\,\%.}
+
+J1 and J6 come close to the limit. The formula of Alexander has a scatter of its own, and the real force depends on the batch. The parts list therefore asks for a crush test on every bar before the tubes are cut, with a tolerance of $\pm7$\,\%. A stop that was hit is not used again. The manual asks for new tubes, an inspection of the screws and a new calibration.
+
+\section{Power and energy}
+The electrical power of all axes over one round of the duty peaks at \V{p.pk}\,kW and averages \V{p.avg}\,W (\cref{fig:power}). When the arm slows down it returns \V{p.reg}\,W on average. The largest single return is larger than the capacitors of the drives can take, so the internal braking resistor of the supply burns the rest. An emergency stop from full speed on all axes contains \V{p.estop}\,kJ, far below what the resistor can absorb in one stop.
+\figfloat{.92}{power}{Electrical power of all axes over one round of the reference duty, with copper losses. Negative values flow back into the DC link.}
+
+\section{Loads on the floor}
+The base transfers a tilting moment of \V{b.tilt}\,kNm in operation and \V{b.stop}\,kNm in the worst stop. Eight anchors M16 hold it. The largest tension in one anchor is \V{b.nop}\,kN in operation and \V{b.nult}\,kN in the worst stop, both with a factor of 1.35. The anchoring sheet in the drawing set gives the loads for the check of the concrete, which depends on the building.
+
+\section{Temperature}
+The motors were checked by their rms torque against the catalogue curves, which assume a mounting plate of a defined size. The housings here are larger, so the assumption is safe for J1 to J3. In the wrist the motors share small parts, and J4 and J5 run at about three quarters of their thermal limit because they hold weight at rest. A temperature sensor in each motor stops the drive before damage. The effect of heat on accuracy is in \cref{ch:acc}.

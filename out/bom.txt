@@ -1,0 +1,1 @@
+{'Made': 20938, 'Bought, mechanical': 18575, 'Fasteners': 162.4, 'Electrical': 18680, 'Site': 3470, 'Labour': 12050, 'Total': 73875.4, 'm_check': 252.7} 99 lines; arm+pedestal 257.38 cables 4.7

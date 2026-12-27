@@ -1,0 +1,26 @@
+{\footnotesize
+\begin{longtable}{@{}l>{\raggedright}p{26mm}>{\raggedright}p{66mm}ccc@{}}
+\caption{Safety functions. PFH\textsubscript{d} contains supplier values that still have to be confirmed by certificates.}\label{tab:sf}\\
+\toprule
+No. & Function & Description & PL\textsubscript{r} & PFH\textsubscript{d} (1/h) & PL \\
+\midrule
+\endfirsthead
+\toprule
+No. & Function & Description & PL\textsubscript{r} & PFH\textsubscript{d} (1/h) & PL \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{\footnotesize continued on the next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+SF1 & Emergency stop & Any of three emergency stop buttons starts a controlled stop of all axes (SS1-t, 0.90 s), then STO and closed brakes & d & $6.6\cdot10^{-8}$ & e \\
+SF2 & Guard door & The door stays locked until all axes stand still. Opening it by force starts SS1-t as SF1. Restart only with the reset button outside the fence & d & $7.0\cdot10^{-8}$ & e \\
+SF3 & Enabling device & In manual mode axes move only while the three-position switch is in the middle position. Release or full press starts SS1-t & d & $1.0\cdot10^{-7}$ & d \\
+SF4 & Reduced speed & In manual mode SLS limits every joint so that no point of arm and camera moves faster than 250 mm/s. Violation leads to STO and closed brakes & d & $1.6\cdot10^{-7}$ & d \\
+SF5 & Joint range & SLP on J1 to J6, 0.5 degrees outside the software limits. Violation leads to STO and closed brakes & d & $1.6\cdot10^{-7}$ & d \\
+SF6 & Holding of J1 to J3 & Two independent brakes on the input side hold the arm without power, each one alone is strong enough. Brake test once per day & d & $5.0\cdot10^{-8}$ & e \\
+SF7 & Holding of J4 to J6 & Motor brake holds the wrist without power. Falling mass is limited to wrist and camera, 26 kg & c & $1.2\cdot10^{-7}$ & d \\
+SF8 & No unexpected start & STO and closed brakes whenever the release is missing & d & $6.5\cdot10^{-8}$ & e \\
+SF9 & Mode selection & Key switch for automatic and manual mode, only one mode active, change stops the arm & d & $2.1\cdot10^{-8}$ & e \\
+\end{longtable}}

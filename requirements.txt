@@ -1,0 +1,17 @@
+cadquery==2.8.0
+cadquery-ocp==7.9.3.1.1
+mujoco==4.2.0
+gmsh==5.0.0
+numpy==2.5.5
+scipy==1.18.1
+numba==0.68.1
+matplotlib==3.11.2
+scikit-fem==13.0.0
+meshio==5.3.5
+pyamg==5.4.1
+ezdxf==1.4.5
+openpyxl==3.1.5
+pillow==13.0.0
+pymupdf==2.3
+pypdfium2==5.16.1
+pytest==9.2.0

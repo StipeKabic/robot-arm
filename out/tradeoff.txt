@@ -1,0 +1,16 @@
+jerk time at design freeze 0.12
+  92.9 kg  f1= 7.32 Hz  upper arm RHS 160x100x5
+  93.1 kg  f1= 7.40 Hz  forearm tube 120x4
+  94.6 kg  f1= 7.86 Hz  upper arm RHS 160x120x6
+  95.4 kg  f1= 7.97 Hz  forearm tube 130x5
+  96.0 kg  f1= 8.03 Hz  J4 -> CSG-25
+  99.7 kg  f1= 8.29 Hz  J2 -> RV-100N
+ 100.6 kg  f1= 8.33 Hz  J2 -> RV-125N
+jerk time of the final controller 0.15
+  92.9 kg  f1= 7.32 Hz  upper arm RHS 160x100x5
+  93.1 kg  f1= 7.40 Hz  forearm tube 120x4
+  94.6 kg  f1= 7.86 Hz  upper arm RHS 160x120x6
+  95.4 kg  f1= 7.97 Hz  forearm tube 130x5
+  96.0 kg  f1= 8.03 Hz  J4 -> CSG-25
+  98.6 kg  f1= 8.22 Hz  J3 -> RV-60N
+ 100.7 kg  f1= 8.45 Hz  upper arm RHS 160x120x8

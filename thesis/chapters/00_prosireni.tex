@@ -1,0 +1,14 @@
+\chapter*{Prošireni sažetak}\addcontentsline{toc}{chapter}{Prošireni sažetak}
+\textbf{Zadatak.} Ruka ima šest rotacijskih osi, nosivost 12\,kg, doseg 1998\,mm, visinu 3200\,mm, masu ruke najviše 104\,kg i ukupnu masu najviše 292\,kg. Zadane brzine osi iznose od 24{,}33 do 70 okretaja u minuti. Namjena je vođenje filmske kamere, pa su uz nosivost važne glatkoća gibanja i ponovljivost.
+
+\textbf{Metoda.} Proračun kreće od prirubnice prema bazi. Za svaku os program prolazi kroz sve kombinacije reduktora, prijenosnog omjera i motora iz kataloga, provjerava uvjete proizvođača na referentnom ciklusu i na najtežim pojedinačnim gibanjima te bira najlakšu kombinaciju. Kako moment osi ne ovisi o masi dijelova bliže bazi, svaka se os rješava samo jednom. U drugom koraku program ulaže preostalu masu u onu promjenu koja daje najveći porast prve vlastite frekvencije po kilogramu.
+
+\textbf{Konstrukcija.} Osi J1 do J3 imaju cikloidne reduktore Nabtesco serije RV-N, a osi J4 do J6 valne reduktore Harmonic Drive CSG-2UH. Svi motori su Beckhoff AM8000 s jednokabelskim priključkom i kočnicom. Na ulaznom vratilu osi J1 do J3 nalazi se i druga, vanjska sigurnosna kočnica. Nadlaktica je zavarena od pravokutnog profila $160\times120\times6$\,mm, a podlaktica od cijevi $130\times5$\,mm. Oba su dijela od legure EN AW-6082-T6. Kućišta su od legure EN AW-7075-T651, a stup je od čelika S355.
+
+\textbf{Provjere.} Metodom konačnih elemenata izračunata su naprezanja i podatljivost svih sedam nosivih dijelova. Najveće naprezanje u radu iznosi \V{fem.max}\,MPa, što znači da konstrukciju određuje krutost, a ne čvrstoća. Zavari su provjereni na zamor brojanjem ciklusa i S-N krivuljama za aluminij, a najkraći trajni vijek zavara iznosi \V{fat.weld} sati. Mehanički graničnici imaju cijevi koje se pri udaru gužvaju i preuzimaju cijelu kinetičku energiju, tako da moment u reduktoru ostaje ispod dopuštenog trenutnog momenta.
+
+\textbf{Upravljanje i simulacija.} Upravljački program radi s taktom od 1\,ms i ne zauzima memoriju tijekom rada. Trajanje faze trzaja od 0{,}15\,s usklađeno je s prvom vlastitom frekvencijom, čime se pobuda prve forme gotovo poništava. U simulaciji s elastičnim zglobovima najveća pogreška praćenja iznosi \V{sil.track}\,mrad, a preostala vibracija nakon gibanja najviše \V{sil.res}\,mm.
+
+\textbf{Sigurnost.} Procjena rizika obuhvaća \V{haz.n} opasnosti i devet sigurnosnih funkcija. Zaustavljanje kategorije 1 traje \V{st1.t}\,s. Dio vrijednosti pouzdanosti preuzet je kao pretpostavka i mora se potvrditi certifikatima dobavljača.
+
+\textbf{Zaključak.} Projekt zadovoljava sve brojčane zahtjeve zadatka u proračunu i simulaciji. Prije proizvodnje serije potrebno je izraditi prototip, izmjeriti krutost, točnost i vrijeme zaustavljanja te provesti postupak ocjene sukladnosti.

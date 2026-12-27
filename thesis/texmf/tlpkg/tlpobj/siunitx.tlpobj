@@ -1,0 +1,15 @@
+name siunitx
+category Package
+revision 81391
+containersize 71204
+containerchecksum 4a83e4e1d19f6db811e7eae37e0f26e47bffa99c717779188f7ebe0bd030b824820d0ebbe93c67e7e39762bb275c2242c5d93795c01162496fea044442d08307
+doccontainersize 741816
+doccontainerchecksum a19ba5f1ef72666ccde7f1719e2bf52264c21e9adcbfb26320d45c102a4febd9c53e78f37cd9bca5178b6d928039165fa29f1408acb97e6d54cec864c7dc38b2
+srccontainersize 131880
+srccontainerchecksum 3c50a20d50c7fc01ec95fdd6e730ba425c37329614316870c30faaf01a0e769f4781af056760ba8f6e5c811ad6d73565fce9ca47919f220419cd89674ab3fa39
+runfiles size=168
+ tex/latex/siunitx/siunitx-abbreviations.cfg
+ tex/latex/siunitx/siunitx-binary.cfg
+ tex/latex/siunitx/siunitx-v2.sty
+ tex/latex/siunitx/siunitx-version-1.cfg
+ tex/latex/siunitx/siunitx.sty

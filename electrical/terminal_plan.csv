@@ -1,0 +1,54 @@
+Strip,No.,Signal,Field side,Cabinet side
+X1,1,L1,mains,Q1:1
+X1,2,L2,mains,Q1:3
+X1,3,L3,mains,Q1:5
+X1,4,N,mains,T1 filter
+X1,5,PE,mains,PE bar
+X2,6,F11+,AX8620 and AX8206 control supply,F11:2
+X2,7,F12+,"Holding brakes in the motors, through the AX bridge",F12:2
+X2,8,F13+,External brakes Y1 to Y3 through EL2912,F13:2
+X2,9,F14+,IPC and operator panel,F14:2
+X2,10,F15+,TwinSAFE and standard I/O,F15:2
+X2,11,F16+,"Sensors, gate switch, lamps",F16:2
+X2,12,F17+,Camera and lens control outlet at the flange,F17:2
+X2,13,F11-,AX8620 and AX8206 control supply,0 V bar
+X2,14,F12-,"Holding brakes in the motors, through the AX bridge",0 V bar
+X2,15,F13-,External brakes Y1 to Y3 through EL2912,0 V bar
+X2,16,F14-,IPC and operator panel,0 V bar
+X2,17,F15-,TwinSAFE and standard I/O,0 V bar
+X2,18,F16-,"Sensors, gate switch, lamps",0 V bar
+X2,19,F17-,Camera and lens control outlet at the flange,0 V bar
+X4,20,Y1+,brake J1,K21:1
+X4,21,Y2+,brake J2,K22:1
+X4,22,Y3+,brake J3,K23:1
+X4,23,Y1-,brake J1,K21:2
+X4,24,Y2-,brake J2,K22:2
+X4,25,Y3-,brake J3,K23:2
+X5,26,S1.1a,"emergency stop, cabinet",K11
+X5,27,S1.1b,"emergency stop, cabinet",K11
+X5,28,S1.2a,"emergency stop, cabinet",K11
+X5,29,S1.2b,"emergency stop, cabinet",K11
+X5,30,S2.1a,"emergency stop, gate",K11
+X5,31,S2.1b,"emergency stop, gate",K11
+X5,32,S2.2a,"emergency stop, gate",K11
+X5,33,S2.2b,"emergency stop, gate",K11
+X5,34,S3.1a,"emergency stop, pendant",K12
+X5,35,S3.1b,"emergency stop, pendant",K12
+X5,36,S3.2a,"emergency stop, pendant",K12
+X5,37,S3.2b,"emergency stop, pendant",K12
+X5,38,B1.1a,gate switch,K12
+X5,39,B1.1b,gate switch,K12
+X5,40,B1.2a,gate switch,K12
+X5,41,B1.2b,gate switch,K12
+X5,42,S4.1a,enabling switch,K13
+X5,43,S4.1b,enabling switch,K13
+X5,44,S4.2a,enabling switch,K13
+X5,45,S4.2b,enabling switch,K13
+X5,46,S5.1a,mode selector,K13
+X5,47,S5.1b,mode selector,K13
+X5,48,S5.2a,mode selector,K13
+X5,49,S5.2b,mode selector,K13
+X5,50,S6.1a,reset outside the fence,K14
+X5,51,S6.1b,reset outside the fence,K14
+X5,52,S6.2a,reset outside the fence,K14
+X5,53,S6.2b,reset outside the fence,K14

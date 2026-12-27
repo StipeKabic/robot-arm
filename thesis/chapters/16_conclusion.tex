@@ -1,0 +1,23 @@
+\chapter{Conclusion}\label{ch:end}
+\section{Results}
+The brief can be met. An arm of \V{m.arm}\,kg on a column of \V{m.ped}\,kg carries 12\,kg at 1998\,mm with the six required speeds. The earlier concept was 40\,kg heavier for one main reason. It sized the base drives for an arm that was itself too heavy. The order from tip to base avoids this, and it needs no optimiser. For arms with drives on the inner link I would use it again without hesitation.
+
+The mass that the drives leave over is best spent in the upper arm. The first kilogram raised the first natural frequency by about 1\,Hz, and no later kilogram came close. The final value of \V{f.s1}\,Hz is modest. It is the weak side of this design. A stiffer arm needs either more mass or custom reducers.
+
+The finite element compliances changed the design more than the stresses did. The stress never exceeded \V{fem.max}\,MPa in operation, while the compliance of parts that look solid cost a quarter of the predicted frequency. Fatigue of the welds was the exception. There a stress range of about 20\,MPa was enough to miss the required life by a factor of 2.5 to 4.
+
+The controller, the simulation and the safety concept show that the mechanical design is usable. The arm follows its duty with tracking errors of a few milliradians, settles in less than a second and stops within the calculated limits.
+
+\section{What I would do differently}
+I designed the mechanical stops late, when all other parts existed. They then had to fit into gaps, and three of the faults in \cref{tab:faults} come from this. A stop needs space, force paths and a joint range, and it belongs in the first sketch.
+
+I also trusted the beam model for too long. A coarse finite element model of the hubs would have taken an hour and saved a redesign.
+
+\section{Next steps}
+\begin{enumerate}
+\item Quotations and confirmation of the marked supplier data.
+\item A test rig for one crush tube and one welded hub, before the full arm is ordered.
+\item The prototype and the first three tests of \cref{ch:ver}.
+\item The remaining tests, corrections, and the conformity assessment by the manufacturer.
+\end{enumerate}
+Two changes look promising for a second version. Friction stir welding of the links would improve fatigue class and stiffness of the joint. An acceleration sensor in the wrist would allow the controller to damp the first mode in every pose instead of avoiding it in one.

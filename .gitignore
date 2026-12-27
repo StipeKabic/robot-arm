@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.aux
+*.log
+*.lof
+*.lot
+*.toc
+*.out
+*.bbl
+*.blg
+control/build/
+tools/raster
+tools/spsolve
+out/*.pkl
+out/*.npz
+out/*.npy

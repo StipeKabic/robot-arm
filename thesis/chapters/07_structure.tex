@@ -1,0 +1,51 @@
+\chapter{Structural verification}\label{ch:struct}
+\section{Finite element models}
+Each of the seven structural parts has its own model with ten-node tetrahedra and quadratic displacements. Meshes come from Gmsh \cite{gmsh}, the assembly from scikit-fem \cite{skfem}. The part is fixed at the flange that points to the base. The load enters at the flange that points to the tool, as a wrench spread over the bolted ring.
+
+A direct model of every load case would mean thousands of runs. Because the parts are linear, six runs are enough. Six unit loads give the stress fields $\mat S(\vect x)$ of size $6\times6$ at each node, and the stress for any wrench $\vect w(t)$ is
+\begin{equation}\vect\sigma(\vect x,t)=\mat S(\vect x)\,\vect w(t).\end{equation}
+The wrench history of each joint is known from \cref{ch:loads}. Superposition then gives the stress at every node for every one of the several thousand samples. The largest von Mises value is searched among the samples that are extreme in 400 random directions of the wrench space, which contains the true maximum to within a small error at a fraction of the cost.
+
+The displacement of the loaded face under the six unit loads is the compliance matrix $\mat C$ of the part. It goes directly into the vibration model.
+
+\section{Stress in operation}
+\tabfloat{fem}{Finite element results for operation. The last column is the largest change of a rotational stiffness between the coarse and the fine mesh.}
+\Cref{tab:fem,fig:fem} show low stress everywhere. The largest value is \V{fem.max}\,MPa. This is normal for a machine that is sized by stiffness. It also means that the parts could be thinner if only strength counted, and the second stage of \cref{ch:drive} shows why they should not be. The stiffness of the two meshes differs by at most \V{fem.mesh}\,\%.
+\figfloat{.98}{fem}{Largest von Mises stress at each surface point over the duty and all peak moves. All parts share one colour scale.}
+
+\section{Vibration modes}\label{sec:modes}
+The arm is modelled as nine rigid lumps with six degrees of freedom each. Between them sit the compliances of the seven parts from the finite element models and the six reducers, each with its torsional stiffness and the tilting stiffness of its output bearing. This is a small relative of component mode synthesis \cite{craig} that keeps only the static part of each component. The 54 equations
+\begin{equation}\mat M\ddot{\vect u}+\mat K\vect u=\vect 0\end{equation}
+are solved for any arm pose.
+
+The first two modes of the stretched arm are \V{f.s1} and \V{f.s2}\,Hz. With the arm vertical they are \V{f.v1} and \V{f.v2}\,Hz, and in a folded working pose \V{f.w1} and \V{f.w2}\,Hz. The third mode follows only above \V{f.s3}\,Hz, so the arm behaves like a mass on two springs.
+\figfloat{.98}{modes}{First two modes of the stretched arm and the elements that store the strain energy.}
+
+This model corrected an error of my own. The first model used beam formulas for the box, the tube and the column and treated the hubs as rigid. It predicted \V{f.beam}\,Hz. When the finite element compliances of the first CAD version went in, the frequency fell to 6.4\,Hz. The hubs, which look massive, were the softest parts. Thicker flanges in the turret and the shoulder and a wider upper arm followed, and they recovered \V{f.s1}\,Hz. Nobody would have found this from the beam model.
+
+\Cref{fig:modes} also tells where more stiffness could come from. The upper arm holds \V{e.KR-301}\,\% of the energy of the first mode and the tilting of the J1 bearing and its neighbours most of the rest. Harmonic Drive recommends at least 8\,Hz for the base axes of robots. The arm misses that value at full stretch, and I have not found a way to reach it below 104\,kg with catalogue reducers. The controller deals with the consequence.
+
+\section{Jerk time and residual vibration}\label{sec:jerk}
+A phase of constant jerk with the length $t_J$ is a rectangular pulse in the jerk. Its effect on an undamped mode of frequency $f$ is proportional to
+\begin{equation}\left|\frac{\sin(\pi f t_J)}{\pi f t_J}\right|,\end{equation}
+which is zero for $f=1/t_J$. With $t_J=0.15$\,s the zero lies at 6.67\,Hz, next to the first mode of the stretched arm at \V{f.s1}\,Hz. The second mode is reduced to about 13\,\%.
+\figfloat{.70}{jerk}{Excitation of a mode by one jerk phase, relative to a step of the acceleration. The dashed lines are the first two modes of the stretched arm.}
+
+The rule costs time. Each move takes 0.15\,s longer than with an ideal acceleration step. For a camera this is a fair price. The frequencies change with the pose, so the cancellation is exact in one pose only. The simulation in \cref{ch:sim} measures what is left.
+
+\section{Fatigue of the welds}\label{sec:weld}
+Aluminium has no endurance limit, and a weld in EN AW-6082-T6 loses about half of the strength of the parent metal. The two welded links therefore got their own check. For each weld the stress history across the weld and the shear along it come from the superposition above, averaged over a patch of 12\,mm radius. A rainflow count \cite{astm1049} turns the history of one duty round into ranges, and the ranges into damage with the S--N curves of the IIW \cite{hobbacher}. The classes are FAT\,28 for a butt weld made from one side with inspected root, FAT\,36 for shear and FAT\,71 for machined parent metal, with a partial factor of 1.25 on stress. The damage sum may reach 0.5. Normal stress and shear are combined with
+\begin{equation}\left(\frac{\Delta\sigma_{eq}}{\Delta\sigma_R}\right)^2+\left(\frac{\Delta\tau_{eq}}{\Delta\tau_R}\right)^2\leq CV .\end{equation}
+The comparison value $CV$ is 1.0 for aluminium also under non-proportional loading, while steel needs 0.5 \cite{ng2024}.
+
+The first design failed this check. The welds sat directly at the hubs, where the thick wall ends and the stress peaks. The lives were 4,800\,h at the shoulder and 7,900\,h at the elbow, against 20,000\,h required. That first calculation used the stress at single nodes. With the average over 12\,mm the damage is smaller, and it is still above 0.5 at both places in \cref{fig:fatigue}. Static strength had given no hint, because the stress range there was only 17 to 21\,MPa. The figure also shows the remedy. At the elbow the damage falls by a factor of ten within 12\,cm from the hub. At the shoulder it falls more slowly. The hub forgings were given a longer nose, and the weld moved to 300\,mm at the shoulder and 220\,mm at the elbow.
+\figfloat{.95}{fatigue}{Damage by normal stress after 20,000\,h if a weld were placed at a given distance from the joint axis.}
+\tabfloat{fatigue}{Fatigue of the welds and of the parent metal at the hubs for 20,000\,h of the reference duty.}
+
+The shortest weld life is now \V{fat.weld}\,h. The parent metal at the hubs reaches \V{fat.min}\,h. The result depends on weld quality, so the drawings ask for a full penetration weld, a ground cap, surface tests on the whole seam and a volume test of the root.
+
+\section{Structure at the mechanical stops}
+A hit on a mechanical stop at full speed is rare, but it must not break anything that cannot be replaced in an hour. The crush force acts on the stop faces of six parts. These cases have their own finite element runs because the load enters at another place.
+\tabfloat{femstops}{Stress during a hit of the mechanical stop at full speed, with 7\,\% higher crush force.}
+
+This check found the third fault. The stop finger on the turret first reached 611\,MPa against a proof stress of 460\,MPa, and the finger on the forearm 292 against 260\,MPa. Both would have bent. The turret finger got a gusset above the fixed post, and the forearm finger now runs 41\,mm deep into the hub. The smallest safety against first yield is \V{stop.Smin}. The peaks sit in corners that are sharp in the model and rounded in the drawing.

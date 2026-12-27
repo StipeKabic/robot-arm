@@ -1,0 +1,4 @@
+.venv/lib/python3.12/site-packages/cadquery/utils.py:82: FutureWarning: save will be removed in the next release.
+  warn(f"{f.__name__} will be removed in the next release.", FutureWarning)
+54 STEP parts, 78 instances in the assembly
+volume read back 46.0796 dm3, model 46.0796 dm3, ratio 1.000001

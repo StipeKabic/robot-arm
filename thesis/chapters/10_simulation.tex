@@ -1,0 +1,35 @@
+\chapter{Simulation of the controlled arm}\label{ch:sim}
+\section{Plant model}
+The controller runs against a model in MuJoCo \cite{mujoco} that is worse than the one it knows. Each axis has two joints in series, one for the reducer output and one for the elastic part, so the model has twelve degrees of freedom. The spring stiffness is scaled by \V{sil.k} against the catalogue torsion of the reducers. With this factor the first mode of the simulation equals the first mode of the full elastic model of \cref{ch:struct}, and the reducers absorb the compliance of the links and bearings.
+
+The drives are modelled with their cycle of 0.25\,ms, a position loop, a speed loop with integral part, a torque limit and a delay of 0.3\,ms. Reducer losses depend on the direction of the power flow. The brakes close with the delays from the catalogues. The controller library is the same binary that the unit tests use, and it talks to the model through the same process image as in the machine.
+
+\section{Reference duty}
+\tabfloat{sil}{Twelve moves of the reference duty in simulation. The residual is the largest distance of the elastic arm from its rest position in the first 0.1\,s after the end of the move.}
+\Cref{tab:sil,fig:sil} show the result. The largest tracking error on the motor side is \V{sil.track}\,mrad. The lower curve in \cref{fig:sil} contains the sag of the arm by its own weight and the elastic deflection by acceleration, up to several millimetres. It is large and mostly repeatable. A camera sees it as a slight deviation of the path that is the same in each take.
+\figfloat{.95}{sil}{Simulation of one round of the duty.}
+
+After the end of a move the arm still swings. The largest amplitude is \V{sil.res}\,mm, and the slowest move settles to 0.1\,mm after \V{sil.t01}\,s. \Cref{tab:abl} compares this with a run in which I shortened the jerk time from 0.15\,s to 0.08\,s, so that it no longer matches the first mode. The moves take \V{abl.dt}\,s less, the largest residual rises to \V{abl.max}\,mm and the mean from \V{sil.mean} to \V{abl.mean}\,mm. Matching the jerk time helps, but less than the linear theory of \cref{fig:jerk} promises, because the frequency changes with the pose and the axes start and stop together. A camera operator will still see 1\,mm at the end of the fastest moves with a long lens. Lower acceleration removes it.
+
+\tabfloat{abl}{Residual in mm for the twelve moves with a short jerk time and with the matched one.}
+
+\section{Straight lines}
+\tabfloat{sillin}{Straight lines of 0.5 and 1\,m across the front of the arm. The deviation is measured across the line and excludes the constant sag.}
+In \cref{tab:sillin} the deviation grows with speed and stays at \V{sil.lin}\,mm or less. The arm bends in the direction of the acceleration, and J1 and J3 do not have the same stiffness, so the bend has a component across the path.
+
+\section{Stops}
+\tabfloat{silstops}{Stops from full speed in simulation, compared with the calculated bounds of \cref{ch:stop}.}
+All simulated stops in \cref{tab:silstops} are shorter than the calculated bounds, as they should be. The category 0 stops are much shorter, because the calculation combines the worst inertia with the worst gravity and those do not occur in the same pose.
+
+\Cref{tab:silhold} shows the arm at full stretch with one brake removed. The remaining brake holds it, and the flange moves only by the change of the elastic load.
+\tabfloat{silhold}{Holding the stretched arm with 12\,kg for three seconds.}
+
+\section{Wrong model data}
+A camera crew will forget to enter the payload. \Cref{tab:silrobust} shows what happens when the controller believes that the flange carries 6\,kg or nothing, and when the arm is 20\,\% softer than assumed.
+\tabfloat{silrobust}{Robustness of the controller against wrong data, first four moves of the duty.}
+The tracking error grows, but the axes stay far from the limit of the following-error monitor and no alarm appears. A wrong payload matters more than a wrong stiffness. If the crew forgets the 12\,kg, the arm ends its move up to 5\,mm away from its rest position, and the integral part of the speed loop needs about a second to remove the error. I added a check to the controller because of this result (\cref{sec:payload}). It refuses the first move in the cases with 6\,kg and 0\,kg. The numbers in the table were made with the check switched off.
+
+
+\section{Simulator in the browser}
+The package contains a second, simpler simulator for people without MuJoCo. The file \texttt{sim/simulator.html} opens in any browser and needs no installation. It shows the CAD model, moves each axis within its range, moves the flange along straight lines and plays the logged reference duty. The panel gives the holding torque of each axis for the chosen payload and the smallest gap in the capsule model. An automatic test compares position, torque and gap in 401 poses with the Python model and the C++ controller. \Cref{fig:simulator} shows the page.
+\figfloat{.85}{simulator}{Browser simulator. The transparent shape at the flange is the space reserved for the camera.}

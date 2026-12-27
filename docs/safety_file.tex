@@ -1,0 +1,77 @@
+\documentclass[10pt,a4paper]{article}\usepackage{krdoc}
+\renewcommand{\doctitle}{Safety file}\renewcommand{\docno}{KR-D03}
+\begin{document}
+\cover{Safety file}{This file holds the risk assessment, the safety functions and the calculations behind them. It is a design document. It becomes part of the technical documentation only after the open points of section~\ref{sec:open} are closed and the tests of KR-D02 are passed. No conformity is claimed here.}
+
+\section{Limits of the machine}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Use & Moves a camera head of up to 12\,kg on programmed paths in a studio, behind a fence, with trained operators\\
+Not allowed & People inside the fence in automatic mode, lifting of loads or persons, explosive or wet surroundings, outdoor use, payload above 12\,kg, change of the camera box without a new collision study\\
+Space & Reach of the camera \V{sd.reach}\,m from the J1 axis, fence radius \V{sd.fence}\,m, fence height 2.2\,m\\
+Modes & Automatic with closed and locked door. Manual with enabling switch and reduced speed\\
+Life & 20,000\,h, 2,000 emergency stops per motor brake\\
+Users & Operators with instruction, maintenance by mechanics and electricians, no children or public in the cell\\\bottomrule
+\end{tabularx}
+
+\section{Rules applied}
+Risk assessment to ISO 12100, performance levels to ISO 13849-1 with failure probabilities to IEC 62061, distances to ISO 13855, stop categories to IEC 60204-1, drive functions to IEC 61800-5-2, robot requirements to ISO 10218-1:2025. The Machinery Regulation (EU) 2023/1230 applies to machines placed on the market from 20 January 2027.
+
+The full text of the regulation and of ISO 10218-1:2025 was not available during the design. The clauses have to be compared with this file before it is signed.
+
+\section{Risk assessment}
+Classes of the risk graph in ISO 13849-1: S severity (1 light, 2 serious or fatal), F frequency (1 seldom, 2 often), P possibility of avoiding (1 possible, 2 hardly possible). The classes describe the risk before the measures. The last column is my judgement of the risk that is left.
+{\setstretch{1}\setlength{\LTcapwidth}{\linewidth}\tabin{risk}}
+
+\section{Safety functions}
+{\setstretch{1}\tabin{sf}}
+
+\subsection{Behaviour}
+\begin{enumerate}
+\item A stop request starts SS1-t in the drives. The motion controller brakes the arm along its path. The timer in the safety logic removes the torque after \V{sd.ss1}\,s in any case.
+\item STO and the safe brake outputs switch together. The external brakes of J1 to J3 close first, the motor brakes about 0.1\,s later, the motor brake of J6 after 0.5\,s.
+\item A reset needs the button outside the fence with a view of the whole cell. The arm does not move by itself after a reset. The first automatic move is announced by a horn for 3\,s.
+\item The mode switch is a key switch. Automatic mode needs the locked door. Manual mode needs the enabling switch, and SLS is active on all joints.
+\item A daily test checks every brake with 1.3 times the static torque. Without a passed test in the last 24\,h the release is refused.
+\item Loss of EtherCAT communication, supply or encoder signal leads to STO and closed brakes.
+\end{enumerate}
+
+\subsection{Failure probability}
+\begin{table}[H]\centering\caption{Subsystems. (S) marks a budget that the supplier must confirm.}\label{tab:sfsub2}\fitbox{\tabin{sfsub}}\end{table}
+Two-channel subsystems with diagnostics use
+\[\text{PFH}_\text{d}=(1-\beta)^2\left[\lambda^2\,DC\,T_2+\lambda^2(1-DC)\,T_1\right]+\beta\lambda,\qquad \lambda=\frac{0.1\,n_{op}}{B_{10d}}\]
+with $\beta=2\,\%$, $T_1=20$ years the test interval $T_2$ of the subsystem and $n_{op}$ operations per hour. The structure behind PL\,e and PL\,d is category 3 or 4 for all functions except SF7, which has one brake with a test.
+
+\section{Reduced speed}
+The 250\,mm/s are divided among the joints, so that the sum of all shares holds for every pose and every point of arm and camera.
+\begin{table}[H]\centering\caption{SLS limits in manual mode.}\label{tab:sls2}\fitbox{\tabin{sls}}\end{table}
+
+\section{Distances and stopping}
+Total stopping time $T=\V{sd.T}$\,s, with \V{sd.ts}\,s for the arm and \V{sd.tr}\,s for switch, logic and bus. Without a guard lock the door would need $S=1.6\cdot\V{sd.T}+0.85=\V{sd.S_door}$\,m. With the guard lock the fence stands \V{sd.fence}\,m from the J1 axis, which leaves 0.5\,m between the camera and the fence.
+\begin{table}[H]\centering\caption{Stopping data at three speeds with 12\,kg, calculated bounds. To be replaced by the measured values of test T09.}\label{tab:st3}\fitbox{\tabin{stoppinglong}}\end{table}
+
+\section{Mechanical safety}
+\begin{itemize}
+\item Holding. For J2, the worst axis, the external brake alone holds \V{hold.j2ext} times and the motor brake alone \V{hold.j2mot} times the largest static torque.
+\item Mechanical stops. All six joints absorb the full kinetic energy. The smallest safety against yield in the structure is \V{stop.Smin}.
+\item Bolted joints. The smallest safety against slip is \V{bolt.sg} in operation and \V{bolt.stop} at the mechanical stop.
+\item Welds. The shortest calculated life is \V{fat.weld}\,h against 20,000\,h.
+\item Base. Tilting moment \V{b.tilt}\,kNm in operation and \V{b.stop}\,kNm in the worst stop. Design tension per anchor \V{b.nult}\,kN with a factor of 1.35.
+\item Not covered. A broken input shaft or reducer disconnects both brakes from the arm. The shaft has a safety above 12 in shear, the reducer runs below its catalogue limits, and the backlash is measured every year. A brake on the output side would be the next step if the assessor asks for it.
+\end{itemize}
+
+\section{Open points}\label{sec:open}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule No. & Point & Closed by\\\midrule
+1 & $B_{10d}$ of the external and motor brakes. The value of $10^6$ is an assumption & certificate of the makers\\
+2 & PFH\textsubscript{d} of drive functions, logic, safe outputs, guard lock and encoder & data sheets, SISTEMA\\
+3 & Compare with ISO 10218-1:2025 and Regulation (EU) 2023/1230, cyber security included & reading the texts\\
+4 & Safety program in TwinSAFE with brake test, timers and SLS limits & programming, T14\\
+5 & Measured stopping times and angles & T09\\
+6 & Noise. The estimate is below 70\,dB(A), not calculated & measurement\\
+7 & Concrete at the site and choice of the anchor & structural engineer\\
+8 & Second person checks the risk assessment. One author alone is not enough & assessment team\\
+9 & Lift plan & qualified person\\\bottomrule
+\end{tabularx}
+
+\section{Signatures}
+\begin{tabular}{@{}lll@{}}\toprule Role & Name & Date, signature\\\midrule Author & \sign & \sign\\Checked & \sign & \sign\\Person responsible for the documentation & \sign & \sign\\\bottomrule\end{tabular}
+\end{document}

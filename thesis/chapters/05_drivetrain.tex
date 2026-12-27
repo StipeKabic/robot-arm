@@ -1,0 +1,61 @@
+\chapter{Drivetrain selection}\label{ch:drive}
+\section{Why one pass is enough}\label{sec:tip}
+Number the bodies from the turret (1) to the tool flange (6). Joint $j$ connects body $j-1$ to body $j$. The torque at joint $j$ is the moment that the outer part of the arm needs about axis $j$,
+\begin{equation}\tau_j=f_j\left(\vect q,\dot{\vect q},\ddot{\vect q};\ \mathcal B_j,\mathcal B_{j+1},\dots,\mathcal B_6\right)+J_{R,j}\,\ddot q_j,\label{eq:taudep}\end{equation}
+where $\mathcal B_k$ stands for mass, centre of gravity and inertia of body $k$. The same holds for the bearing moment. Now look at where the parts of joint $j$ are mounted. In this arm the reducer case, the motor and the external brake of joint $j$ are fixed to body $j-1$. Body $j-1$ does not appear in \cref{eq:taudep}. The choice of drive $j$ therefore changes the load of joints $1$ to $j-1$ and never its own load, except for the rotor inertia $J_{R,j}$, which is known for each candidate.
+
+This gives the order of the calculation. Start at J6, where only the payload and the tool flange matter. Choose its drive. Its mass now belongs to body 5. Go to J5, and so on until J1. After six steps every drive is chosen with the correct outer masses, and no step has to be repeated.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=5mm]
+\foreach \k/\t in {6/J6,5/J5,4/J4,3/J3,2/J2,1/J1}{\node[box,minimum width=17mm] (j\k) at ({(6-\k)*2.25},0) {\t};}
+\foreach \a/\b in {6/5,5/4,4/3,3/2,2/1}{\draw[flow] (j\a)--(j\b);}
+\node[box,above=9mm of j6] (p) {payload,\\flange};\draw[flow] (p)--(j6);
+\foreach \k/\b in {5/5,4/4,3/3,2/2,1/1}{\node[box,above=9mm of j\k,fill=black!4] (b\k) {structure of\\body \b};\draw[flow] (b\k)--(j\k);}
+\node[lab,below=2mm of j6,align=center]{known: body 6};\node[lab,below=2mm of j3,align=center]{known: bodies 3 to 6,\\drives 4 to 6};\node[lab,below=2mm of j1,align=center]{known: bodies 1 to 6,\\drives 2 to 6};
+\end{tikzpicture}
+\caption{Information flow of the selection. Each step needs only what the steps before it have fixed.}\label{fig:tip}\end{figure}
+
+The argument has two limits. It fails if a motor is placed further out than its joint, as in some wrist designs. It also assumes that the structural masses are known. The structure depends weakly on the drives, because hub diameters follow the reducer flange. I therefore repeated the checks with the CAD masses. All six drives still passed, and one repetition closed the loop.
+
+\section{Candidates}
+The catalogue file holds seven cycloidal reducers of the RV-N series with up to six ratios each \cite{rvn}, five CSG-2UH strain wave units with four or five ratios \cite{csg}, fourteen AM8000 servomotors with brake \cite{am8000} and four sizes of BFK458 brakes \cite{bfk}. Every number was copied from the documents of the manufacturers with the page noted in the file. Two early errors in the bolt patterns of the reducer flanges showed why this matters. They would have made the turret useless.
+
+A reducer and motor form a candidate only if they can be assembled. On J1 to J3 the hub of the external brake slides over the pinion, so the tip circle of the pinion must be smaller than the largest bore of the hub. This condition removes many combinations with a low ratio.
+
+\section{Checks per candidate}
+Every candidate goes through the procedure of its manufacturer.
+
+\paragraph{Cycloidal reducers.} The equivalent torque and the life follow from \cite{rvn}
+\begin{equation}T_m=\left(\frac{\sum_k t_k n_k|T_k|^{10/3}}{\sum_k t_k n_k}\right)^{3/10},\qquad L_{10}=6000\,\text{h}\cdot\frac{15\,\text{rpm}}{n_m}\left(\frac{T_0}{T_m}\right)^{10/3}.\end{equation}
+The peak torque must stay below $T_{S1}$, the mean and peak speed below the duty limits, and the tilting moment below the bearing limits.
+
+\paragraph{Strain wave reducers.} The mean torque uses the exponent 3 and must stay below the limit for average torque. The catalogue gives the life $L_{50}$ of the wave generator bearing, and I use $L_{10}=L_{50}/5$ \cite{csg}.
+
+\paragraph{Motors.} The peak torque must stay below 90\,\% of the motor peak torque. The rms torque must stay below 90\,\% of the continuous torque at the rms speed, taken from the line between standstill torque and rated torque. The voltage is checked at every sample,
+\begin{equation}U_{LL}=\sqrt{\left(K_e n+\tfrac{\sqrt3}{2}R\,I\right)^2+\left(\tfrac{\sqrt3}{2}\,\omega_e L\,I\right)^2}\ \leq\ 0.95\cdot\frac{540\,\text{V}}{\sqrt2}.\end{equation}
+This last check is often left out. It is the one that decided J1, where a motor with a slower winding would have reached the torque and not the speed.
+
+\paragraph{Brakes.} The holding brake must carry 1.5 times the largest static torque. The external brake must do the same alone, and its speed limit must not be exceeded.
+
+A candidate passes if its largest utilisation is at most 0.93. Among those that pass, the lightest wins. \Cref{fig:candidates} shows how few combinations are left on J2, where torque, speed and the brake bore all bind.
+\figfloat{.98}{candidates}{All combinations of reducer, ratio and motor for the main axes with the final masses. The J2 drive is not the lightest feasible one because the second stage preferred a stiffer reducer.}
+
+\section{Second stage, mass into stiffness}
+The lightest feasible arm leaves about 12\,kg below the limit in the parametric mass model. That mass is worth something. The second stage compares every available change, a stiffer reducer on one joint, a larger box for the upper arm, a larger tube for the forearm. Each change is followed by a new selection pass, because a heavier forearm may need another motor. The change with the largest gain in $f_1$ per added kilogram is taken, and the loop repeats until the budget is used.
+\figfloat{.80}{stage2}{Second stage. Each step is the change with the best gain in the first natural frequency per kilogram. The frequencies of the parametric model are too high, see \cref{sec:modes}.}
+
+\Cref{fig:stage2} shows the path. The first 1.3\,kg went into the upper arm and bought more than 1\,Hz. The last 4.6\,kg went into the J2 reducer and bought 0.3\,Hz. I kept that last step although its return is poor, because the larger RV-125N also has room for the brake with an 18\,Nm grade and a tilting stiffness that the parametric model does not credit in full.
+
+The search is sensitive to its inputs. I froze the drives while the jerk time was still 0.12\,s and raised it to 0.15\,s later, when the finite element model had lowered the first natural frequency (\cref{sec:modes}). A repetition with the longer jerk time takes the same first five steps. Then it chooses an RV-60N for J3 and a wall of 8\,mm for the upper arm instead of the larger J2 reducer. That arm would have \V{s2.falt}\,Hz at \V{s2.malt}\,kg in the parametric model, against \V{s2.f}\,Hz at \V{s2.m}\,kg for the arm in this thesis. The two candidates for the sixth step differ by about one percent in gain per kilogram, less than the error of the model. I kept the frozen design, because a gain of \V{s2.gain}\,\% in frequency does not pay for a new elbow. A second version of the arm should start from the other branch.
+
+\section{Result}
+\tabfloat{drives}{Selected drives. The ratios of J1 to J3 are exact fractions in the controller.}
+\tabfloat{util}{Utilisation of the catalogue limits with the final CAD masses. A value of 1 is the limit of the manufacturer. The brake speed is a hard limit without extra margin.}
+\tabfloat{loads}{Loads and motor data at the reference duty and the peak moves.}
+
+\Cref{tab:util} is worth reading row by row. J1 is limited by voltage and peak torque, J2 by its brakes, J3 by voltage. The wrist joints are limited by motor heating, because small motors at rest carry gravity through a reducer that does not hold by itself. No row is close to 1 on life. The strain wave units are oversized on life because their stiffness was needed.
+
+The speed of the external brake on J2 reaches 0.98 of its limit. That is the tightest number in the table. The limit is mechanical, 3,600\,rpm for size 12, and the controller cannot exceed the programmed speed, so I accept it.
+
+The wheel of J5 runs through a toothed belt with a ratio of 1:1. The belt carries \V{belt.pk}\,N at the peak of the duty against a preload of \V{belt.f0}\,N, and its shaft bearings last \V{belt.life}\,h.

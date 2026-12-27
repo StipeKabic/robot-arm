@@ -1,0 +1,195 @@
+\documentclass[10pt,a4paper]{article}\usepackage{krdoc}
+\renewcommand{\doctitle}{Assembly and maintenance manual}\renewcommand{\docno}{KR-D01}
+\begin{document}
+\cover{Assembly and maintenance manual}{This manual is for trained mechanics and electricians. It covers the assembly of the prototype, start-up, service and repair. The operating manual for camera crews follows after the prototype tests, because stopping times and limits have to be measured first.}
+
+\section{Data}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Payload & 12\,kg, centre of gravity up to 150\,mm in front of the flange and 30\,mm off axis\\
+Reach, largest flange height & 1998\,mm, 3200\,mm\\
+Mass of arm, pedestal, both & \V{m.arm}, \V{m.ped}, \V{m.tot}\,kg\\
+Mains & 400\,V 3/N/PE, 16\,A, type B residual current device if the site asks for one\\
+Temperature & 10 to 35\,\dg C, indoors, no water protection\\
+Floor load, worst stop & tilting moment \V{b.stop}\,kNm, horizontal force \V{b.fh}\,kN, eight anchors M16\\\bottomrule
+\end{tabularx}
+
+\section{Safety rules}
+\warn{The upper arm falls as soon as the J2 drive is opened. Work on J1, J2 or J3 only in the service position of section~\ref{sec:lock}.}
+\begin{enumerate}
+\item Switch off at the main switch and lock it. Wait for the discharge time on the label of the AX8620 and measure the DC link before you touch a drive connector.
+\item Motor housings reach 100\,\dg C. Let the arm cool for 30 minutes.
+\item The brakes hold the arm without power, but nobody works under the arm on brakes alone.
+\item The brake of J6 closes 0.5\,s after the others. The camera can turn during that time.
+\item Never drill, weld or straighten the upper arm or the forearm. Heat softens the material, and each hole changes the fatigue life.
+\item After a hit on a mechanical stop the arm stays out of service until section~\ref{sec:hit} is done.
+\end{enumerate}
+
+\subsection{Freeing a trapped person}
+\begin{enumerate}
+\item Press an emergency stop and lock the main switch.
+\item Support the arm by hand with two people or with a strap over the upper arm.
+\item Connect the brake release box of the service kit to the marked terminals in the cabinet, for one joint only. It has a 24\,V battery and one push button per brake.
+\item Press both buttons and move the arm slowly. The brakes close by spring force as soon as one button is let go.
+\end{enumerate}
+
+\section{Tools and materials}
+Torque wrenches 2 to 25\,Nm and 20 to 100\,Nm with 5\,\% error or better. Crane or hoist for 250\,kg. Stand for the wrist, height 1.2 to 1.5\,m. Dial gauge 0.001\,mm. Belt frequency meter. Service kit S-103 with bracket KR-901, two screws M10x30 8.8, two screws M10x35 8.8, brake release box, spare crush tubes. Thread locking of medium strength, isopropanol, lint-free cloth, grease of the reducer makers, FKM O-rings and seals from the parts list.
+
+\section{Assembly}
+The arm is built from the base outwards. J2 stands vertical from step~\ref{st:ua} on, so the load on the crane stays small. Clean every mating face with isopropanol. The bolted joints carry torque by friction and were calculated with a friction of 0.15, so oil or paint on a joint face is a defect. Tighten in a cross pattern in three steps, 30, 70 and 100\,\% of the value in \cref{tab:torque}. Mark each screw after the last step. A second person signs each group in the protocol of section~\ref{sec:prot}.
+
+\subsection{Preparing the drives J1 to J3}
+\begin{enumerate}
+\item Screw the motor to its motor plate (group 104, 204 or 304).
+\item Slide the hub of the external brake with its key onto the input shaft KR-103, KR-203 or KR-303. The pinion passes through the bore of the hub.
+\item Push the input shaft over the motor shaft with its key until it sits on the shoulder. Tighten the M6 screw through the centre bore to 10\,Nm with thread locking.
+\item Measure the runout of the pinion against the motor flange. The limit is 0.03\,mm. Turn the shaft on the motor by one key position or replace it if the value is higher.
+\item Measure the distance from the motor plate to the pinion tip and compare it with the drawing. The tolerance is $\pm$0.3\,mm. No shims are needed.
+\item Screw the brake to the motor plate with the screws and the torque from the manual of the brake maker. Set the air gap to the value of the same manual. Connect the micro switch and check that it changes when the brake releases at 24\,V.
+\item Check that the rotor turns freely when the brake is released.
+\end{enumerate}
+
+\subsection{Base and J1}
+\begin{enumerate}
+\item Set the anchors to the anchoring sheet of the drawings, with a gauge made from the foot plate. Let the resin cure. Place the pedestal, level the head plate to 0.2\,mm/m, grout, and tighten the anchors to the value of the anchor maker.
+\item Press the shaft seal into the J1 housing KR-101 with the lip towards the reducer. Grease the lip.
+\item Place the O-ring, lower the RV-60N reducer into the pilot and tighten group 101.
+\item Fill the reducer with the grease and the amount that Nabtesco gives for a vertical axis with the output upwards. Leave the air volume that the maker asks for. Too much grease raises the pressure and pushes the seal out.
+\item Insert the prepared J1 drive from below. Turn the motor by hand so that the pinion finds the three spur gears. It must slide in without force. Tighten group 103.
+\item Lift the unit onto the pedestal and tighten group 102. Lead the cables through the side opening of the pedestal.
+\item Fit the two crush tubes KR-111 to the fixed post.
+\end{enumerate}
+
+\subsection{Turret and J2}
+\begin{enumerate}
+\item Place the turret KR-201 on the output of J1. Align the locating pin. Tighten group 201 in the pattern of the reducer catalogue, first the inner, then the outer circle.
+\item Fit seal, O-ring and the RV-125N reducer and tighten group 202. Fill the grease for a horizontal axis.
+\item Insert the prepared J2 drive and tighten group 203.
+\item Fit the four crush tubes KR-211 to the wedge at the bottom of the turret.
+\item Pull the arm cables through the neck and close the covers KR-204.
+\end{enumerate}
+
+\subsection{Upper arm and J3}
+\begin{enumerate}
+\item On the bench, fit seal, O-ring and the RV-42N reducer to the elbow end of the upper arm (group 302). Fill the grease for a horizontal axis. Insert the prepared J3 drive (group 303). Fit the six crush tubes KR-311.
+\item\label{st:ua} Hang the upper arm vertically on the crane at the elbow hub. Move it to the output of J2 and place the hardened clamp ring KR-305. Tighten group 301 while the crane still carries the arm.
+\item Fit the service bracket KR-901 (section~\ref{sec:lock}). Take off the crane.
+\end{enumerate}
+
+\subsection{Forearm and wrist}
+\begin{enumerate}
+\item On the bench, assemble the J4 carrier with CSG-25 unit, motor adapter and motor (groups 403, 404) and put it into the front ring of the forearm (group 402). The wave generator sits on the motor shaft. Its axial position comes from the adapter. Grease it as the maker describes.
+\item Screw the wrist body to the output of J4 (group 501).
+\item Fit CSG-25 unit, bearing housing and input shaft of J5 (group 502) and the motor bracket with motor (groups 503, 504).
+\item Fit the belt and push the motor bracket until the shaft load is \V{belt.f0}\,N. Check with the frequency meter and tighten group 503. Close the belt cover.
+\item Screw the J6 housing to the output of J5 (group 601). Fit CSG-17 unit, adapter, motor and tool flange (groups 602, 603, 604).
+\item Lift the forearm with the wrist and screw it to the output of J3 with the ring KR-405 (group 401). Put the stand under the wrist.
+\item Fit the stop pins and pads of J4 to J6.
+\end{enumerate}
+
+\subsection{Cables}
+Follow the cable list in \texttt{electrical/cable\_list.csv}. Every joint has a loop with a radius of at least ten cable diameters. Move each joint by hand with the brakes released through its full range, and check that no cable is pulled, twisted sharply or caught. Fix the shield of the motor cables over the full circumference at both ends. Connect the bonding conductor of each arm part and measure less than 0.1\,$\Omega$ to the protective conductor bar.
+
+\section{Tightening torques}
+{\setstretch{1}\tabin{torque}}
+The external brakes, the anchors and the electrical terminals follow the documents of their makers.
+
+\section{Tolerance chain}
+The table shows what decides the geometry at the flange. The values are half-widths for one machine before calibration. The accuracy chapter of the thesis works with larger values, because it adds the runout of the reducers and the error of the zero marks.
+
+\begin{tabular}{@{}p{62mm}p{44mm}l@{}}\toprule Link in the chain & Tolerance & Effect at the flange, stretched\\\midrule
+Turret, J2 axis to J1 face & 0.03\,mm over 200\,mm & 0.30\,mm\\
+Upper arm, J2 seat to J3 seat & 0.03\,mm over 160\,mm & 0.20\,mm\\
+Upper arm, length & $\pm$0.05\,mm & 0.05\,mm\\
+Forearm, J3 face to J4 seat & 0.03\,mm over 126\,mm & 0.09\,mm\\
+Wrist body, J4 to J5 & 0.05\,mm & 0.05\,mm\\
+Pedestal, head plate & 0.1\,mm over 300\,mm & levelled out at site\\\bottomrule
+\end{tabular}
+
+The angles dominate. The root of the sum of the squares is 0.38\,mm. A calibration removes most of it, together with the zero offsets of the encoders.
+
+\section{Start-up}
+\begin{enumerate}
+\item Electrical tests T15 of the test plan. Protective conductor, insulation, loop impedance.
+\item Load the safety project and check its checksum. Test each emergency stop, the door and the enabling switch with the drives off.
+\item Remove the bracket KR-901 with a strap on the upper arm. Release one brake at a time with the brake release box and confirm that the second brake holds (test T10).
+\item Read the number of teeth and the ratio on the name plate of each reducer. The controller uses 1893/13 for J1 and J2 and 2133/13 for J3. These fractions follow from the rounded catalogue values and must be confirmed.
+\item Move each joint to its zero mark with the hand box at reduced speed. Store the encoder offsets.
+\item Run in each external brake with 20 stops from half speed, one every 30\,s, and measure the holding torque.
+\item Run each joint at 10, 25, 50 and 100\,\% speed without payload. Listen, watch the current and the temperature.
+\item Enter the payload. The controller weighs it before the first move and refuses the move if the entry is wrong by more than 3\,kg.
+\item Warm up for 30 minutes at half speed before measurements or precise work. Cold grease raises the friction.
+\end{enumerate}
+
+\section{Service lock}\label{sec:lock}
+\warn{Fit the lock before you open J1, J2 or J3 or remove any part that carries the upper arm.}
+\begin{enumerate}
+\item Remove the camera.
+\item Move J2 to 90\,\dg, so that the upper arm stands vertical. Move J3 to $-140$\,\dg\ and J5 to 50\,\dg. The wrist is then 1.45\,m above the floor in front of the column.
+\item Screw the bracket KR-901 to the stop wedge of the turret with two M10x30 and to the shoulder hub with two M10x35. Tighten to 49\,Nm. If the screws do not find the threads, move J2 at reduced speed. Never pull the arm into place with the screws.
+\item Put the stand under the wrist and strap the wrist to it. The bracket holds J2 only. The stand holds J3.
+\item Switch off, lock the main switch and test that J2 does not move when you release both of its brakes.
+\end{enumerate}
+The bracket holds the upright arm against small side loads. It is not made to carry the stretched arm.
+
+\section{Maintenance}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule Interval & Work & By\\\midrule
+Daily & Brake test of the safety program, 1.3 times the static torque on each closed brake. Look at cables, stops, camera screws. Test one emergency stop & operator\\
+500\,h & Check the marks on all screws. Clean fan filter. Belt tension & mechanic\\
+2,000\,h or 1 year & Air gap and lining of the external brakes. Backlash of J1 to J3 against the first record. Visual and dye test of the four arm welds. Test all safety functions and record the stopping time & mechanic, electrician\\
+10,000\,h & New belt, new shaft seals. Grease of the RV reducers after the instructions of the maker. Check 10\,\% of the screws with the torque wrench & mechanic\\
+20,000\,h & End of the calculated life. Exchange the reducers with the shortest life (J1 first), exchange the welded links or have them tested by ultrasound & manufacturer\\\bottomrule
+\end{tabularx}
+
+The motor holding brakes tolerate 2,000 emergency stops. Count them in the machine log and exchange the motor at 1,800.
+
+\subsection{Exchange of a J2 drive}
+\begin{enumerate}
+\item Fit the service lock.
+\item Disconnect the motor and the brake. Support the motor, 7\,kg with the plate.
+\item Remove group 203 and pull the drive out along the axis. Some grease will follow. Catch it.
+\item Prepare the new drive as in the assembly section. Replace the O-ring.
+\item Insert it, tighten group 203, connect it, top up the grease that was lost.
+\item Set the new encoder offset with the zero mark. Run the brake in, then do tests T09 and T10 for this joint.
+\end{enumerate}
+J1 and J3 follow the same order. For J1 lift the arm off the pedestal first (group 102).
+
+\subsection{After a hit on a mechanical stop}\label{sec:hit}
+\begin{enumerate}
+\item Read the alarm log. Find the cause before anything else.
+\item Replace all crush tubes of the joint. A tube that was touched once is scrap. J1 has 2, J2 has 4, J3 has 6.
+\item Check the stop finger and the post with dye. Check the screws of both reducer flanges of the joint with the torque wrench.
+\item Turn the joint by hand through a full reducer cycle and feel for rough spots. Compare the backlash with the first record.
+\item Set the zero position again and repeat test T11.
+\end{enumerate}
+
+\section{Faults}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule Message & Likely cause & Action\\\midrule
+FollowingError & collision, wrong payload, brake not open & look at the arm, check the entry and the brake switch\\
+PayloadMismatch & payload entry wrong by more than 3\,kg & enter the mass, repeat\\
+EnableTimeout & brake switch gives no signal, drive not ready & check 24\,V, switch and drive\\
+SafetyStop & emergency stop, door, speed or range limit & read the TwinSAFE diagnosis, reset outside the fence\\
+Collision & the planned path would touch the arm, column or floor & choose another path or an intermediate point\\
+TorqueLimit & move impossible with this payload & lower acceleration, fold the arm\\\bottomrule
+\end{tabularx}
+
+\section{Transport and disposal}
+Transport the arm on its pedestal in the service position, with KR-901 fitted and the wrist strapped to the column. Lift with two round slings around the column under the head plate and a third one at the elbow against tilting. The common centre of gravity lies 0.68\,m above the floor and only 0.2\,m below the head plate, so the third sling must never be left out. A qualified person has to approve the lift plan before the first use, because the design has no lifting points of its own. Separate aluminium, steel, motors, electronics and grease for disposal.
+
+\section{Assembly protocol}\label{sec:prot}
+{\small\begin{tabularx}{\linewidth}{@{}Xlll@{}}\toprule Step & Value & Fitter & Second person\\\midrule
+Pinion runout J1 / J2 / J3 (max.\ 0.03\,mm) & \sign & \sign & \sign\\
+Pinion depth J1 / J2 / J3 & \sign & \sign & \sign\\
+Screw groups 101 to 104 & \sign & \sign & \sign\\
+Screw groups 201 to 204 & \sign & \sign & \sign\\
+Screw groups 301 to 304 & \sign & \sign & \sign\\
+Screw groups 401 to 404 & \sign & \sign & \sign\\
+Screw groups 501 to 504 & \sign & \sign & \sign\\
+Screw groups 601 to 604 & \sign & \sign & \sign\\
+Grease amount J1 / J2 / J3 & \sign & \sign & \sign\\
+Belt tension J5 (\V{belt.f0}\,N) & \sign & \sign & \sign\\
+Name plate ratio J1 / J2 / J3 & \sign & \sign & \sign\\
+Bonding resistance, largest value & \sign & \sign & \sign\\
+Weight of the arm (limit 104\,kg) & \sign & \sign & \sign\\\bottomrule
+\end{tabularx}}
+\end{document}

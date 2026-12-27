@@ -1,0 +1,44 @@
+\chapter{Bolted joints}
+\tabin{bolts}\tabin{torque}
+\chapter{Risk assessment}
+S severity, F frequency, P possibility to avoid, each with the classes 1 and 2 of the risk graph in ISO 13849-1.
+\tabin{risk}
+\chapter{Stopping data}
+\begin{table}[H]\centering\caption{Stopping time and angle at three speeds with full payload, calculated bounds.}\label{tab:stoppinglong}\fitbox{\tabin{stoppinglong}}\end{table}
+\begin{table}[H]\centering\caption{Share of the strain energy per element in four modes.}\label{tab:energy}\fitbox{\tabin{energy}}\end{table}
+\chapter{Parts}
+\tabin{made}\tabin{bought}
+\chapter{Contents of the package}
+{\small\begin{longtable}{@{}p{52mm}p{98mm}@{}}\toprule Folder or file & Content\\\midrule\endhead\bottomrule\endfoot
+\texttt{arm/} & requirements, catalogue data, dynamics, selection, stiffness, machine elements\\
+\texttt{cad/} & CAD script, STEP parts and assembly, STL meshes, mass properties, interference check\\
+\texttt{fem/} & finite element models, stress, fatigue, mechanical stops\\
+\texttt{control/} & C++ controller and TwinCAT adapter with tests, TcCOM module (not compiled)\\
+\texttt{sim/} & MuJoCo model, URDF, software-in-the-loop tests, browser simulator\\
+\texttt{validation/} & exact joint range, workspace, accuracy\\
+\texttt{electrical/} & circuit diagrams, cable, terminal and fuse lists\\
+\texttt{manufacturing/} & drawings, parts list\\
+\texttt{safety/} & calculation of the risk assessment, safety functions and distances\\
+\texttt{docs/} & assembly and maintenance manual, test plan, safety file\\
+\texttt{tests/} & checks of the Python model, the collision poses and the browser simulator\\
+\texttt{thesis/} & this text and the scripts for figures and tables\\
+\texttt{make\_all.sh} & complete calculation from CAD to tables\\
+\end{longtable}}
+\chapter{Core of the selection procedure}
+The listing shows the backward sweep in a shortened form. \texttt{loads} evaluates the Newton--Euler recursion for joint $j$ with the bodies that are already fixed. \texttt{check} returns the utilisation of every catalogue limit.
+\begin{lstlisting}[language=Python]
+def select(sel, geo, margin=0.93):
+    for j in reversed(range(6)):                  # J6 first, J1 last
+        B = bodies(parts(sel, geo))               # masses with the drives chosen so far
+        load = loads(B, j)                        # duty, peak moves, static poses
+        feasible = []
+        for gear, ratio, motor in candidates(j):
+            if not assembles(gear, ratio, j):     # pinion must pass the brake hub
+                continue
+            J = rotor_inertia(gear, ratio, motor, j)
+            use = check(gear, ratio, motor, load, J)
+            if max(use.values()) <= margin:
+                feasible.append((mass(gear) + mass(motor), gear, ratio, motor))
+        sel[j] = min(feasible)[1:]                # lightest feasible drive
+    return sel
+\end{lstlisting}

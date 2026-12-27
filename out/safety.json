@@ -1,0 +1,617 @@
+{
+ "functions": [
+  {
+   "id": "SF1",
+   "name": "Emergency stop",
+   "text": "Any of three emergency stop buttons starts a controlled stop of all axes (SS1-t, 0.90 s), then STO and closed brakes",
+   "plr": "d",
+   "subs": [
+    [
+     "Two-channel contact, cross-checked at each use",
+     1.149264486770501e-09
+    ],
+    [
+     "TwinSAFE input, logic, FSoE (S)",
+     1e-08
+    ],
+    [
+     "AX8000 safe drive function (S)",
+     5e-09
+    ],
+    [
+     "Safe brake outputs (S)",
+     5e-09
+    ],
+    [
+     "Motor brake and external brake, daily brake test",
+     4.4785024082066674e-08
+    ]
+   ],
+   "pfh": 6.593428856883718e-08,
+   "pl": "e"
+  },
+  {
+   "id": "SF2",
+   "name": "Guard door",
+   "text": "The door stays locked until all axes stand still. Opening it by force starts SS1-t as SF1. Restart only with the reset button outside the fence",
+   "plr": "d",
+   "subs": [
+    [
+     "Coded guard lock, type 4 (S)",
+     5e-09
+    ],
+    [
+     "TwinSAFE input, logic, FSoE (S)",
+     1e-08
+    ],
+    [
+     "AX8000 safe drive function (S)",
+     5e-09
+    ],
+    [
+     "Safe brake outputs (S)",
+     5e-09
+    ],
+    [
+     "Motor brake and external brake, daily brake test",
+     4.4785024082066674e-08
+    ]
+   ],
+   "pfh": 6.978502408206667e-08,
+   "pl": "e"
+  },
+  {
+   "id": "SF3",
+   "name": "Enabling device",
+   "text": "In manual mode axes move only while the three-position switch is in the middle position. Release or full press starts SS1-t",
+   "plr": "d",
+   "subs": [
+    [
+     "Three-position switch, two channels",
+     3.924704419215613e-08
+    ],
+    [
+     "TwinSAFE input, logic, FSoE (S)",
+     1e-08
+    ],
+    [
+     "AX8000 safe drive function (S)",
+     5e-09
+    ],
+    [
+     "Safe brake outputs (S)",
+     5e-09
+    ],
+    [
+     "Motor brake and external brake, daily brake test",
+     4.4785024082066674e-08
+    ]
+   ],
+   "pfh": 1.0403206827422281e-07,
+   "pl": "d"
+  },
+  {
+   "id": "SF4",
+   "name": "Reduced speed",
+   "text": "In manual mode SLS limits every joint so that no point of arm and camera moves faster than 250 mm/s. Violation leads to STO and closed brakes",
+   "plr": "d",
+   "subs": [
+    [
+     "Motor encoder OCT, SIL 2 option (S)",
+     1e-07
+    ],
+    [
+     "TwinSAFE input, logic, FSoE (S)",
+     1e-08
+    ],
+    [
+     "AX8000 safe drive function (S)",
+     5e-09
+    ],
+    [
+     "Safe brake outputs (S)",
+     5e-09
+    ],
+    [
+     "Motor brake and external brake, daily brake test",
+     4.4785024082066674e-08
+    ]
+   ],
+   "pfh": 1.6478502408206668e-07,
+   "pl": "d"
+  },
+  {
+   "id": "SF5",
+   "name": "Joint range",
+   "text": "SLP on J1 to J6, 0.5 degrees outside the software limits. Violation leads to STO and closed brakes",
+   "plr": "d",
+   "subs": [
+    [
+     "Motor encoder OCT, SIL 2 option (S)",
+     1e-07
+    ],
+    [
+     "TwinSAFE input, logic, FSoE (S)",
+     1e-08
+    ],
+    [
+     "AX8000 safe drive function (S)",
+     5e-09
+    ],
+    [
+     "Safe brake outputs (S)",
+     5e-09
+    ],
+    [
+     "Motor brake and external brake, daily brake test",
+     4.4785024082066674e-08
+    ]
+   ],
+   "pfh": 1.6478502408206668e-07,
+   "pl": "d"
+  },
+  {
+   "id": "SF6",
+   "name": "Holding of J1 to J3",
+   "text": "Two independent brakes on the input side hold the arm without power, each one alone is strong enough. Brake test once per day",
+   "plr": "d",
+   "subs": [
+    [
+     "Safe brake outputs (S)",
+     5e-09
+    ],
+    [
+     "Motor brake and external brake, daily brake test",
+     4.4785024082066674e-08
+    ]
+   ],
+   "pfh": 4.978502408206667e-08,
+   "pl": "e"
+  },
+  {
+   "id": "SF7",
+   "name": "Holding of J4 to J6",
+   "text": "Motor brake holds the wrist without power. Falling mass is limited to wrist and camera, 26 kg",
+   "plr": "c",
+   "subs": [
+    [
+     "Safe brake outputs (S)",
+     5e-09
+    ],
+    [
+     "Motor brake alone, daily brake test",
+     1.1429599049227494e-07
+    ]
+   ],
+   "pfh": 1.1929599049227493e-07,
+   "pl": "d"
+  },
+  {
+   "id": "SF8",
+   "name": "No unexpected start",
+   "text": "STO and closed brakes whenever the release is missing",
+   "plr": "d",
+   "subs": [
+    [
+     "TwinSAFE input, logic, FSoE (S)",
+     1e-08
+    ],
+    [
+     "AX8000 safe drive function (S)",
+     5e-09
+    ],
+    [
+     "Safe brake outputs (S)",
+     5e-09
+    ],
+    [
+     "Motor brake and external brake, daily brake test",
+     4.4785024082066674e-08
+    ]
+   ],
+   "pfh": 6.478502408206668e-08,
+   "pl": "e"
+  },
+  {
+   "id": "SF9",
+   "name": "Mode selection",
+   "text": "Key switch for automatic and manual mode, only one mode active, change stops the arm",
+   "plr": "d",
+   "subs": [
+    [
+     "Key switch, two channels",
+     5.900561940952023e-09
+    ],
+    [
+     "TwinSAFE input, logic, FSoE (S)",
+     1e-08
+    ],
+    [
+     "AX8000 safe drive function (S)",
+     5e-09
+    ]
+   ],
+   "pfh": 2.0900561940952025e-08,
+   "pl": "e"
+  }
+ ],
+ "distances": {
+  "ts": 0.77,
+  "tr": 0.034,
+  "T": 0.804,
+  "reach": 2.298,
+  "fence": 2.798,
+  "S_door": 2.1364,
+  "ss1": 0.9,
+  "s_arm": 2.6450776006179693
+ },
+ "sls": [
+  1.637022271802352,
+  1.637022271802352,
+  2.086932366370548,
+  2.0103782285292047,
+  2.0103782285292047,
+  2.6043536142310146
+ ],
+ "V_J": [
+  0.07,
+  0.07,
+  0.055,
+  0.02,
+  0.02,
+  0.015
+ ],
+ "R_J": [
+  2.45,
+  2.45,
+  1.51,
+  0.57,
+  0.57,
+  0.33
+ ],
+ "hazards": [
+  {
+   "id": "H01",
+   "phase": "Automatic",
+   "hazard": "Impact or crushing by the moving arm, flange speed up to 5.9 m/s from J1 alone",
+   "S": 2,
+   "F": 1,
+   "P": 2,
+   "plr": "d",
+   "measures": "Fence 2.2 m high all round, locked door, emergency stops",
+   "sf": "SF1, SF2",
+   "residual": "Low"
+  },
+  {
+   "id": "H02",
+   "phase": "Automatic",
+   "hazard": "Person locked in when automatic mode starts",
+   "S": 2,
+   "F": 1,
+   "P": 2,
+   "plr": "d",
+   "measures": "Reset button outside with view of the whole cell, escape release on the inside of the door, warning 3 s before the first move",
+   "sf": "SF2, SF8",
+   "residual": "Low"
+  },
+  {
+   "id": "H03",
+   "phase": "Manual",
+   "hazard": "Impact during teaching, operator within reach",
+   "S": 2,
+   "F": 1,
+   "P": 2,
+   "plr": "d",
+   "measures": "Reduced speed, enabling device, 0.5 m free space to walls, training",
+   "sf": "SF3, SF4",
+   "residual": "Medium, warning in manual"
+  },
+  {
+   "id": "H04",
+   "phase": "Manual",
+   "hazard": "Crushing between upper arm and turret or between forearm and upper arm",
+   "S": 2,
+   "F": 1,
+   "P": 2,
+   "plr": "d",
+   "measures": "Self-collision check in the planner, reduced speed, pinch points marked, gaps of 25 mm kept at the hubs",
+   "sf": "SF3, SF4",
+   "residual": "Medium, warning in manual"
+  },
+  {
+   "id": "H05",
+   "phase": "All",
+   "hazard": "Arm falls after loss of power or brake wear",
+   "S": 2,
+   "F": 1,
+   "P": 2,
+   "plr": "d",
+   "measures": "Two brakes on each of J1 to J3, daily brake test, 24 V buffered",
+   "sf": "SF6",
+   "residual": "Low"
+  },
+  {
+   "id": "H06",
+   "phase": "All",
+   "hazard": "Wrist or camera drops after brake failure on J4 to J6",
+   "S": 1,
+   "F": 2,
+   "P": 2,
+   "plr": "c",
+   "measures": "Motor brake with daily test, no work under the camera without support",
+   "sf": "SF7",
+   "residual": "Low"
+  },
+  {
+   "id": "H07",
+   "phase": "All",
+   "hazard": "Camera head comes loose and is thrown",
+   "S": 2,
+   "F": 1,
+   "P": 2,
+   "plr": "d",
+   "measures": "Four M6 12.9 screws with 15 Nm in the ISO 9409-1-63-4-M6 flange, safety cable to flange for the head, torque check in the pre-use list",
+   "sf": "",
+   "residual": "Low"
+  },
+  {
+   "id": "H08",
+   "phase": "All",
+   "hazard": "Arm runs through its end position after a control fault",
+   "S": 2,
+   "F": 1,
+   "P": 2,
+   "plr": "d",
+   "measures": "SLP, crush tubes and pads that absorb the full kinetic energy",
+   "sf": "SF5",
+   "residual": "Low"
+  },
+  {
+   "id": "H09",
+   "phase": "All",
+   "hazard": "Tipping of the base",
+   "S": 2,
+   "F": 1,
+   "P": 1,
+   "plr": "c",
+   "measures": "Eight M16 floor anchors, foundation plan, no operation without anchors",
+   "sf": "",
+   "residual": "Low"
+  },
+  {
+   "id": "H10",
+   "phase": "All",
+   "hazard": "Electric shock from 400 V or the 678 V DC link",
+   "S": 2,
+   "F": 1,
+   "P": 2,
+   "plr": "d",
+   "measures": "IP54 cabinet with key, protective conductor test, discharge time label, RCD type B upstream if required by the site",
+   "sf": "",
+   "residual": "Low"
+  },
+  {
+   "id": "H11",
+   "phase": "All",
+   "hazard": "Touch voltage because of leakage current above 10 mA",
+   "S": 2,
+   "F": 1,
+   "P": 2,
+   "plr": "d",
+   "measures": "Protective conductor 10 mm2 or a second conductor, IEC 60204-1 clause 8.2.6",
+   "sf": "",
+   "residual": "Low"
+  },
+  {
+   "id": "H12",
+   "phase": "All",
+   "hazard": "Burn on motor housings, up to 100 C surface",
+   "S": 1,
+   "F": 1,
+   "P": 1,
+   "plr": "a",
+   "measures": "Belt cover and neck covers, hot-surface labels, 30 min cooling before service",
+   "sf": "",
+   "residual": "Low"
+  },
+  {
+   "id": "H13",
+   "phase": "Maintenance",
+   "hazard": "Stored gravity energy when a gearbox, motor or brake is removed",
+   "S": 2,
+   "F": 1,
+   "P": 2,
+   "plr": "d",
+   "measures": "Service bracket KR-901, stand under the wrist, work instruction with sequence, brake lock-out",
+   "sf": "",
+   "residual": "Medium, warning in manual"
+  },
+  {
+   "id": "H14",
+   "phase": "Maintenance",
+   "hazard": "Unexpected start during service",
+   "S": 2,
+   "F": 1,
+   "P": 2,
+   "plr": "d",
+   "measures": "Lockable main switch, STO, lock-out procedure",
+   "sf": "SF8",
+   "residual": "Low"
+  },
+  {
+   "id": "H15",
+   "phase": "Maintenance",
+   "hazard": "Pinch at the J5 belt drive",
+   "S": 1,
+   "F": 1,
+   "P": 1,
+   "plr": "a",
+   "measures": "Fixed cover with captive screws",
+   "sf": "",
+   "residual": "Low"
+  },
+  {
+   "id": "H16",
+   "phase": "Maintenance",
+   "hazard": "Grease under pressure, skin contact",
+   "S": 1,
+   "F": 1,
+   "P": 1,
+   "plr": "a",
+   "measures": "Gloves, grease quantities in the manual, vent screw open",
+   "sf": "",
+   "residual": "Low"
+  },
+  {
+   "id": "H17",
+   "phase": "Transport",
+   "hazard": "Load falls or arm folds during lifting",
+   "S": 2,
+   "F": 1,
+   "P": 2,
+   "plr": "d",
+   "measures": "Three slings to an approved lift plan, transport pose, brakes closed, bracket KR-901 fitted",
+   "sf": "",
+   "residual": "Low"
+  },
+  {
+   "id": "H18",
+   "phase": "Setup",
+   "hazard": "Wrong payload data lead to overload or tracking error",
+   "S": 2,
+   "F": 1,
+   "P": 1,
+   "plr": "c",
+   "measures": "Controller weighs the payload before the first move and refuses an entry that is more than 3 kg off, torque limit in the planner",
+   "sf": "SF4",
+   "residual": "Low"
+  },
+  {
+   "id": "H19",
+   "phase": "Automatic",
+   "hazard": "Cable is torn off and hits a person or causes a short circuit",
+   "S": 1,
+   "F": 1,
+   "P": 2,
+   "plr": "b",
+   "measures": "Dress pack with strain relief, joint ranges limited to 300 degrees, fuses, fence",
+   "sf": "",
+   "residual": "Low"
+  },
+  {
+   "id": "H20",
+   "phase": "All",
+   "hazard": "Fire from a cable fault or overheated motor",
+   "S": 2,
+   "F": 1,
+   "P": 1,
+   "plr": "c",
+   "measures": "Fuses and circuit breakers per loop impedance calculation, motor temperature model in the drive, cable IEC 60332-1",
+   "sf": "",
+   "residual": "Low"
+  },
+  {
+   "id": "H21",
+   "phase": "All",
+   "hazard": "EMC disturbance of drives or camera equipment",
+   "S": 1,
+   "F": 1,
+   "P": 2,
+   "plr": "b",
+   "measures": "Shielded motor cable with 360 degree clamp, mains filter, test IEC 61800-3 C3",
+   "sf": "",
+   "residual": "Low"
+  },
+  {
+   "id": "H22",
+   "phase": "All",
+   "hazard": "Manipulated or wrong software",
+   "S": 2,
+   "F": 1,
+   "P": 2,
+   "plr": "d",
+   "measures": "Signed boot project, safety project with checksum and password, network without direct internet access, user roles",
+   "sf": "",
+   "residual": "Low"
+  },
+  {
+   "id": "H23",
+   "phase": "Manual",
+   "hazard": "Person cannot be freed after being trapped without power",
+   "S": 2,
+   "F": 1,
+   "P": 2,
+   "plr": "d",
+   "measures": "Brake release box with battery for one joint at a time, support instruction, free zone on both sides of the arm",
+   "sf": "",
+   "residual": "Medium, warning in manual"
+  },
+  {
+   "id": "H24",
+   "phase": "Automatic",
+   "hazard": "Filming with people inside the fence",
+   "S": 2,
+   "F": 2,
+   "P": 2,
+   "plr": "e",
+   "measures": "Not permitted. The safety concept does not cover people in the working space during automatic mode",
+   "sf": "",
+   "residual": "Excluded by intended use"
+  }
+ ],
+ "sub": {
+  "es": [
+   "Two-channel contact, cross-checked at each use",
+   1.149264486770501e-09
+  ],
+  "en": [
+   "Three-position switch, two channels",
+   3.924704419215613e-08
+  ],
+  "md": [
+   "Key switch, two channels",
+   5.900561940952023e-09
+  ],
+  "lk": [
+   "Coded guard lock, type 4 (S)",
+   5e-09
+  ],
+  "lo": [
+   "TwinSAFE input, logic, FSoE (S)",
+   1e-08
+  ],
+  "dr": [
+   "AX8000 safe drive function (S)",
+   5e-09
+  ],
+  "enc": [
+   "Motor encoder OCT, SIL 2 option (S)",
+   1e-07
+  ],
+  "sb": [
+   "Safe brake outputs (S)",
+   5e-09
+  ],
+  "b2": [
+   "Motor brake and external brake, daily brake test",
+   4.4785024082066674e-08
+  ],
+  "b1": [
+   "Motor brake alone, daily brake test",
+   1.1429599049227494e-07
+  ]
+ },
+ "B": {
+  "estop": 100000.0,
+  "enable": 100000.0,
+  "mode": 100000.0,
+  "brake": 1000000.0
+ },
+ "N": {
+  "estop": 500,
+  "enable": 15000,
+  "mode": 2500,
+  "brake": 100000.0
+ },
+ "beta": 0.02
+}

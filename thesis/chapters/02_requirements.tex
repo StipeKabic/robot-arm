@@ -1,0 +1,63 @@
+\chapter{Requirements and state of the art}\label{ch:req}
+\section{Requirements of the brief}
+\Cref{tab:req} lists the twelve numbers of the brief and what the final design reaches. The table is repeated here on purpose, because everything that follows is an explanation of its fourth column.
+\tabfloat{req}{Requirements of the brief and values reached. All values are calculated.}
+
+The brief leaves several things open, and each gap had to be filled with an assumption. They are listed here so that a reader can disagree with them early.
+\begin{itemize}
+\item \textbf{Payload.} 12\,kg with the centre of gravity 150\,mm in front of the flange and 30\,mm off the axis of J6. This fits a cinema camera with lens and a small follow-focus unit. The model uses principal inertias of 0.16, 0.20 and 0.20\,kg\,m\textsuperscript{2} about the centre of gravity.
+\item \textbf{Mass of the arm.} The arm starts at the mounting face of the pedestal. It includes all six reducers and motors, the external brakes, screws, grease, covers and the cables inside the arm. The total mass adds the pedestal. The control cabinet stands beside the machine and is not counted.
+\item \textbf{Reach and height.} Reach is the distance from the J1 axis to the flange face with the arm stretched. Height is the distance from the floor to the flange face with the arm vertical. Both follow from one set of link lengths, because $1998 + 1202 = 3200$.
+\item \textbf{Speeds.} All six speeds are full programmed speeds with full payload, and they may occur together.
+\item \textbf{Joint ranges.} The brief gives none. The ranges in \cref{tab:joints} leave room for mechanical stops on every axis.
+\item \textbf{Life.} 20,000\,h at the reference duty of \cref{ch:loads}, which is ten years of single-shift work.
+\end{itemize}
+
+\section{Requirements added for a buildable machine}
+A machine that meets the brief on paper can still be useless. \Cref{tab:added} adds the requirements that I consider necessary.
+\begin{table}[htbp]\centering\small\caption{Requirements added to the brief.}\label{tab:added}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule No. & Requirement & Where checked\\\midrule
+A1 & Catalogue limits of every reducer, motor and brake are kept with a design margin of 7\,\% & \cref{ch:drive}\\
+A2 & First natural frequency as high as the mass allows & \cref{ch:struct}\\
+A3 & Structural parts and welds survive 20,000\,h of the reference duty & \cref{ch:struct}\\
+A4 & Each joint has a mechanical stop that survives a hit at full speed & \cref{ch:stop}\\
+A5 & One failed brake must not let J1 to J3 move & \cref{ch:stop}\\
+A6 & Unidirectional repeatability better than 0.15\,mm & \cref{ch:acc}\\
+A7 & The controller checks limits, torque and self-collision before a move starts & \cref{ch:control}\\
+A8 & Safety functions reach the performance level required by the risk assessment & \cref{ch:safety}\\
+A9 & Every purchased part has a manufacturer and type, every made part a drawing or a STEP file & \cref{ch:prod}\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Camera robots}
+\Cref{tab:market} places the brief between machines that can be bought. The light Cinebot Max carries 20\,kg, and its arm alone moves the camera at 3.6\,m/s. The Bolt is about twice as fast, and it weighs 600\,kg with its base. The arm of this thesis reaches \V{v.flange}\,m/s at the flange with J1 alone, for less than half the mass of a Bolt.
+\begin{table}[htbp]\centering\small\caption{Comparable machines, data of the manufacturers. The camera speed is for the arm without a track. A dash means that the source gives no value.}\label{tab:market}
+\fitbox{\begin{tabular}{@{}lrrrrr@{}}\toprule Machine & Payload (kg) & Reach (m) & Arm (kg) & With base (kg) & Camera speed (m/s)\\\midrule
+MRMC Cinebot Max \cite{cinebot} & 20 & 1.75 & 66 & 113 & 3.6\\
+MRMC Bolt \cite{bolt} & 20 & 2.0 & -- & 600 & 7\\
+Universal Robots UR20 \cite{ur20} & 20 & 1.75 & 64 & -- & 5\\
+FANUC M-20iD/12L \cite{fanuc} & 12 & 2.27 & 250 & -- & --\\
+This thesis & 12 & 2.00 & \V{m.arm} & \V{m.tot} & \V{v.flange}\\\bottomrule
+\end{tabular}}\end{table}
+
+The large industrial arms use cast links and are built for continuous duty in harsh environments. A camera arm works indoors with a known payload, so welded thin-wall links and open reducer units are acceptable.
+
+\section{Selection of drivetrains in the literature}
+Pettersson and \"Olvander \cite{pettersson} optimise motors and gearboxes for the first axes of an industrial robot and show the trade between cost, life and performance. Zhou, Bai and Hansen \cite{zhou} select motors and gearboxes for all joints of a five-axis light arm from a catalogue, with the arm mass as the objective and a search over discrete combinations. Both treat the coupling between the drives as a reason for a global search. In \cref{sec:tip} I use the structure of that coupling instead. For an arm with the drives mounted on the inner link, the coupling runs in one direction only, and the global search breaks into six small ones.
+
+\section{Elastic joints and vibration}
+Reducers are springs. Spong \cite{spong} gave the standard model of a robot with elastic joints, which adds one spring between rotor and link per axis. The model is good for control design, but in a light arm the links, the hubs and the tilting compliance of the output bearings bend as much as the reducers twist. \Cref{ch:struct} therefore uses all six directions of compliance at every interface. Shaping the command so that it does not excite a known frequency is an old idea \cite{singer}. In this work it appears in the simplest possible form, the choice of one jerk time.
+
+\section{Standards}
+The design uses the standards in \cref{tab:std}. Their full text was not available to me in every case. Where a value comes from memory or from secondary sources, the safety file marks it for confirmation. The European Machinery Regulation 2023/1230 replaces the Machinery Directive on 20 January 2027 \cite{mr2023}. A machine placed on the market after that date must follow the regulation.
+\begin{table}[htbp]\centering\small\caption{Standards and guidelines used.}\label{tab:std}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule Document & Used for\\\midrule
+ISO 10218-1:2025 \cite{iso10218} & safety requirements for industrial robots\\
+ISO 12100 \cite{iso12100} & risk assessment\\
+ISO 13849-1 \cite{iso13849}, IEC 62061 \cite{iec62061} & performance level, failure probability\\
+ISO 13855 \cite{iso13855} & distance between guard and hazard\\
+IEC 60204-1 \cite{iec60204}, IEC 60890 \cite{iec60890} & electrical equipment, cabinet temperature\\
+IEC 61800-5-2 \cite{iec61800} & safe drive functions\\
+ISO 9283 \cite{iso9283}, ISO 9409-1 \cite{iso9409} & performance tests, tool flange\\
+VDI 2230-1 \cite{vdi2230} & bolted joints\\
+EN 1999-1-1 \cite{en1999}, IIW-2259-15 \cite{hobbacher} & aluminium strength, weld fatigue\\\bottomrule
+\end{tabularx}\end{table}

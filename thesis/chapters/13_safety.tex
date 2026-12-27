@@ -1,0 +1,38 @@
+\chapter{Safety}\label{ch:safety}
+\section{Method}
+The risk assessment follows ISO 12100 \cite{iso12100}. It covers transport, installation, manual and automatic operation, cleaning, maintenance and disposal. For each hazard I estimated severity, frequency and the possibility to avoid it with the risk graph of ISO 13849-1 \cite{iso13849}. Where the measure is a control function, the graph gives the required performance level. \Cref{tab:risk} in the appendix lists all \V{haz.n} hazards.
+
+Two decisions shape the concept. Nobody may be inside the fence in automatic mode. That excludes filming actors at arm's length, which some operators would like. Such use would need a different concept with slower motion and redundant monitoring of the speed. The second decision is that manual mode with a person inside is allowed at reduced speed with an enabling device.
+
+\section{Safety functions}
+\Cref{tab:sf} lists the nine functions. The failure probability is the sum over the subsystems in each chain. For a redundant pair with diagnostics I use the formula of IEC 62061 \cite{iec62061},
+\begin{equation}\text{PFH}_\text{d}=(1-\beta)^2\left[\lambda^2\,DC\,T_2+\lambda^2(1-DC)\,T_1\right]+\beta\lambda,\end{equation}
+with a common cause factor $\beta=2\,\%$, the test interval $T_2$ and a mission time $T_1$ of 20 years. The failure rate of a contact or brake follows from its $B_{10d}$ value and the number of operations per year.
+\tabin{sf}
+\begin{table}[htbp]\centering\caption{Failure probability of the subsystems. (S) marks a budget that the supplier must confirm.}\label{tab:sfsub}\fitbox{\tabin{sfsub}}\end{table}
+
+All functions reach the required level. The result has a weak spot that I want to state openly. The $B_{10d}$ value of the brakes is an assumption of one million cycles, and the certified components carry a budget of 5\,\% of the SIL\,3 limit. Both are plausible, and neither is proven until the certificates are in the file. The daily brake test carries much of the argument for the holding function. The test loads each closed brake with 1.3 times the static torque and watches the encoder. It belongs in the TwinSAFE project and is not part of the C++ core.
+
+\section{Reduced speed}
+In manual mode no point of the arm may move faster than 250\,mm/s. The drives can supervise the speed of a joint, but they do not know the kinematics. I therefore split the 250\,mm/s among the joints so that the sum holds in every pose.
+\begin{table}[htbp]\centering\caption{Joint speed limits in manual mode. The radius is the largest distance of a point of arm or camera from the axis.}\label{tab:sls}\fitbox{\tabin{sls}}\end{table}
+The limits in \cref{tab:sls} are low. An operator who moves one joint alone gets less than a third of the permitted speed. A safety controller with kinematics would do better and costs more.
+
+\section{Safety distance}\label{sec:dist}
+The distance between a door and the nearest hazard follows ISO 13855 \cite{iso13855},
+\begin{equation}S=K\,T+C .\end{equation}
+With the approach speed $K=1600$\,mm/s, the stopping time $T=\V{sd.T}$\,s including the reaction of switch, logic and drives, and $C=0.85$\,m for reaching through, the door would have to stand \V{sd.S_door}\,m away from the moving camera. The arm with camera reaches \V{sd.reach}\,m, so the fence radius would grow to more than 4\,m. A guard lock avoids this. The door stays locked until the arm stands still. The fence then needs only the free space of 0.5\,m against crushing, which gives a radius of \V{sd.fence}\,m.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[black!60,line width=.9pt] (0,0) circle (2.798);\draw[black!45,dashed] (0,0) circle (2.298);\draw[black!25,fill=black!4] (0,0) circle (1.998);\fill[black!55] (-.325,-.325) rectangle (.325,.325);
+\draw[line width=3pt,black!50] (0,0)--(35:.94)--(5:1.85);\fill[black!70] (5:1.85) circle (2.2pt);
+\draw[line width=2.4pt,white] (-100:2.798) arc (-100:-80:2.798);\draw[line width=1.4pt] (-100:2.798)--(-88:2.75);\node[lab] at (0,-3.1) {locked door};
+\draw[flow] (0,0)--node[lab,above,sloped,pos=.62]{\V{sd.fence} m fence}(150:2.798);\draw[flow] (0,0)--node[lab,above,sloped,pos=.62]{\V{sd.reach} m with camera}(200:2.298);\draw[flow] (0,0)--node[lab,below,sloped,pos=.62]{1.998 m flange}(-40:1.998);
+\node[box] at (4.6,.9) {cabinet, reset button\\with view of the cell};\node[lab,align=left] at (4.7,-.6) {emergency stops at the\\door, desk and pendant};
+\end{tikzpicture}\caption{Layout of the cell with the main distances.}\label{fig:cell}\end{figure}
+
+\section{Work on the open machine}
+The most dangerous moment in the life of this arm is the removal of the J2 drive, because the arm would fall as soon as the motor and brakes are off. The maintenance manual describes a service position with the upper arm vertical. A steel bracket (KR-901) then bolts the shoulder hub to the turret, and a stand supports the wrist. Only after that may the drive be opened. The threads for the bracket are part of the turret and the upper arm.
+
+\section{Conformity}
+A robot arm without a tool is a partly completed machine. A camera arm with controller and fence is a complete one. The operator who combines them needs a conformity assessment, technical documentation and the CE marking. Since the arm will be placed on the market after January 2027 at the earliest, Regulation 2023/1230 \cite{mr2023} applies. I did not have the full text of the regulation and of the 2025 edition of ISO 10218-1 while writing. The safety file must be checked against both before it is used.

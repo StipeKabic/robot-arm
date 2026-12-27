@@ -1,0 +1,25 @@
+\chapter{Electrical design}\label{ch:el}
+\section{Structure}
+The cabinet takes 400\,V three-phase from a 16\,A socket. A mains filter and a contactor feed the AX8620 supply module. It makes the DC link for three two-axis modules AX8206 \cite{ax8000}. J1 and J2 share the first module, J3 and J4 the second, J5 and J6 the third. An industrial PC runs the controller, and a safety controller of the TwinSAFE family runs the safety functions. \Cref{fig:elsheet} shows the first sheet of the circuit diagrams. The complete set of seven sheets is a separate file, with cable, terminal and fuse lists.
+\begin{figure}[htbp]\centering\includegraphics[width=.98\linewidth,page=1]{../../electrical/KR12-2000_schematics.pdf}\caption{Circuit diagrams, sheet 1, system overview.}\label{fig:elsheet}\end{figure}
+
+\section{Loads of the drives}
+The first module carries \V{el.a2}, the second \V{el.a3} and the third \V{el.a4}. The limit of one module is 12\,A continuous and 28\,A peak for both channels together. The peak current from the mains is \V{el.ipk}\,A, so the 16\,A socket is sufficient.
+
+The motor cables combine power, brake and encoder in one jacket. The longest is 13\,m, against a limit of 25\,m for operation without a motor choke.
+
+\section{24 V supply}
+All 24\,V loads add up to \V{el.i24}\,A at a supply of \V{el.psu}\,A. Eight circuits are fused separately. The brakes have their own circuit, buffered by a capacitor module that holds the voltage for about one second. Without the buffer a mains failure would close all brakes at the same moment. With it, the external brakes close first as planned, and the motor brakes follow.
+
+\section{Protection}
+The leakage current of the drives can exceed 10\,mA. IEC 60204-1 then requires a protective conductor of at least 10\,mm\textsuperscript{2} or a second conductor. The diagram uses 10\,mm\textsuperscript{2}. The loop impedance at the socket must stay below 1.44\,$\Omega$ so that the circuit breaker trips in time, and the electrician measures it on site. If the site requires a residual current device, it must be type B because of the rectifier.
+
+\section{Heat in the cabinet}
+\begin{table}[htbp]\centering\caption{Losses in the cabinet at the reference duty.}\label{tab:heat}\fitbox{\tabin{heat}}\end{table}
+The method of IEC 60890 \cite{iec60890} gives a rise of \V{el.dt}\,K for a closed cabinet with 1.9\,m\textsuperscript{2} of free surface. At 35\,\dg C in the studio that would be too warm for the PC. A filter fan with \V{el.air}\,m\textsuperscript{3}/h limits the rise to 10\,K.
+
+\section{Camera connection}
+The tool flange has connectors for 24\,V, a trigger input, a coaxial video line and Ethernet. Their cables run separately from the motor cables. The controller can start a camera within one cycle of 1\,ms after a point on the path, which is short compared with a frame.
+
+\section{What must be confirmed}
+The data of drives and motors come from the manuals. The order codes of some terminals, the fuses of the 24\,V circuits and the safety terminals come from experience and not from a checked data sheet. They are marked in the parts list, and the order needs a confirmation by the supplier.

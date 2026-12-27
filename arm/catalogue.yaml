@@ -1,0 +1,76 @@
+# Every value is transcribed from the manufacturer document named in `sources`; `p` is the PDF page.
+sources:
+  RVN: "Nabtesco, Precision Reduction Gear RV - N Series, CAT.140829 rev. 008"
+  CSG: "Harmonic Drive AG, Engineering Data CSG-2UH Units, 1019642, 12/2014"
+  AM8: "Beckhoff, AM8000 and AM8500 Synchronous Servomotors, Operating Instructions, v4.9.1"
+  AX8: "Beckhoff, AX8000 Multi-axis Servo System, Operating Instructions, v2.4.1"
+rv:   # p.10-11 ratings, p.40 rigidity, p.12-17 dimensions
+  # T0 rated Nm @15 rpm/6000 h, TS1 accel/decel, TS2 momentary, NS0/NS1 rpm 100/40 % duty, MO1/MO2 Nm, m kg
+  # kt torsional rigidity Nm/arcmin, km moment rigidity Nm/arcmin, J input-shaft inertia kgm2 per ratio
+  RV-25N:  {T0: 245,  TS1: 612,  TS2: 1225, NS0: 57, NS1: 110, MO1: 784,  MO2: 1568, m: 3.8,  kt: 61,  km: 530,
+            i: {41: 1.71e-5, 81: 6.79e-6, 107.66: 4.91e-6, 126: 4.03e-6, 137: 3.62e-6, 164.07: 3.26e-6},
+            dim: {out: 30.5, fl: 12, inp: 10, Dfl: 133, Dcase: 113, Dout: 94, hout: 5.7, pcdc: 123.5, nc: 16, dc: 5.8, pcdo: 65, no: 6, so: M10, len: 62}}
+  RV-42N:  {T0: 412,  TS1: 1029, TS2: 2058, NS0: 52, NS1: 100, MO1: 1660, MO2: 3320, m: 6.3,  kt: 113, km: 840,
+            i: {41: 4.43e-5, 81: 1.87e-5, 105: 1.42e-5, 126: 1.07e-5, 141: 1.01e-5, 164.07: 7.66e-6},
+            dim: {out: 27.5, fl: 20, inp: 14.5, Dfl: 159, Dcase: 136, Dout: 118, hout: 5.7, pcdc: 148, nc: 16, dc: 6.8, pcdo: 85, no: 9, so: M10, len: 65.5}}
+  RV-60N:  {T0: 600,  TS1: 1500, TS2: 3000, NS0: 44, NS1: 94,  MO1: 2000, MO2: 4000, m: 8.9,  kt: 200, km: 1140,
+            i: {41: 8.51e-5, 81: 3.93e-5, 102.17: 2.86e-5, 121: 2.33e-5, 145.61: 1.84e-5, 161: 1.61e-5},
+            dim: {out: 26, fl: 25, inp: 15.5, Dfl: 183, Dcase: 160, Dout: 140, hout: 7, pcdc: 172, nc: 20, dc: 6.8, pcdo: 104, no: 23, so: M8, len: 69.5}}
+  RV-80N:  {T0: 784,  TS1: 1960, TS2: 3920, NS0: 40, NS1: 88,  MO1: 2150, MO2: 4300, m: 9.3,  kt: 212, km: 1190,
+            i: {41: 1.16e-4, 81: 5.17e-5, 101: 3.57e-5, 129: 2.68e-5, 141: 2.40e-5, 171: 1.86e-5},
+            dim: {out: 33, fl: 20, inp: 19, Dfl: 189, Dcase: 160, Dout: 140, hout: 7, pcdc: 175, nc: 16, dc: 9, pcdo: 108, no: 15, so: M8, len: 74}}
+  RV-100N: {T0: 1000, TS1: 2500, TS2: 5000, NS0: 35, NS1: 83,  MO1: 2700, MO2: 5400, m: 13.0, kt: 312, km: 1400,
+            i: {41: 1.58e-4, 81: 7.30e-5, 102.17: 5.82e-5, 121: 4.85e-5, 141: 4.05e-5, 161: 3.43e-5}}
+  RV-125N: {T0: 1225, TS1: 3062, TS2: 6125, NS0: 35, NS1: 79,  MO1: 3430, MO2: 6860, m: 13.9, kt: 334, km: 1600,
+            i: {41: 2.59e-4, 81: 9.61e-5, 102.17: 7.27e-5, 121: 5.88e-5, 145.61: 4.60e-5, 161: 4.01e-5},
+            dim: {out: 32.9, fl: 25, inp: 15.5, Dfl: 221, Dcase: 186, Dout: 160, hout: 8.9, pcdc: 204, nc: 16, dc: 11, pcdo: 124, no: 21, so: M10, len: 80}}
+  RV-160N: {T0: 1600, TS1: 4000, TS2: 8000, NS0: 19, NS1: 48,  MO1: 4000, MO2: 8000, m: 22.1, kt: 490, km: 2050,
+            i: {41: 3.32e-4, 81: 1.54e-4, 102.81: 1.13e-4, 125.21: 8.95e-5, 156: 6.75e-5, 201: 4.75e-5}}
+pinion: # RV-N catalogue p.50-51: ratio -> [module, teeth, profile shift]; tip diameter = m*(z+2+2x)
+  RV-42N:  {81: [1.25, 18, 0.5], 105: [1.25, 15, 0.5], 126: [1.0, 16, 0.5], 141: [1.25, 12, 0.5], 164.07: [1.0, 13, 0.5]}
+  RV-60N:  {81: [1.5, 17, 0.5], 102.17: [1.25, 17, 0.25], 121: [1.25, 15, 0.5], 145.61: [1.25, 13, 0.25], 161: [1.25, 12, 0.5]}
+  RV-80N:  {81: [1.25, 21, -0.193], 101: [1.25, 18, 0.5], 129: [1.25, 15, 0.5], 141: [1.25, 14, 0.5], 171: [1.25, 12, 0.5]}
+  RV-100N: {81: [1.5, 20, 0.0], 102.17: [1.5, 17, 0.5], 121: [1.5, 15, 0.15], 141: [1.25, 16, 0.5], 161: [1.5, 12, 0.5]}
+  RV-125N: {81: [1.5, 20, 0.5], 102.17: [1.5, 17, 0.5], 121: [1.5, 15, 0.5], 145.61: [1.5, 13, 0.5], 161: [1.5, 12, 0.5]}
+csg:  # p.10-12 ratings, p.15 stiffness (Nm/rad, i>50 | i=50), p.16 bearing, p.11/13 dimensions, p.52 screws
+  # ratio: [TN, TA, TR, TM]; nmax/nav grease rpm; M permissible dynamic tilting moment Nm; KB Nm/arcmin
+  CSG-17: {r: {50: [21, 34, 44, 91], 80: [29, 35, 56, 113], 100: [31, 51, 70, 143], 120: [31, 51, 70, 112]}, nmax: 7300, nav: 3500, J: 7.9e-6, m: 0.68, M: 64, KB: 22.5, C: 5290, dp: 0.043, R: 0.0095,
+           T1: 3.9, T2: 12, K: [10000, 14000, 16000], K50: [8100, 11000, 13000]}
+  CSG-20: {r: {50: [33, 44, 73, 127], 80: [44, 61, 96, 165], 100: [52, 64, 107, 191], 120: [52, 64, 113, 191], 160: [52, 64, 120, 191]}, nmax: 6500, nav: 3500, J: 1.93e-5, m: 0.98, M: 91, KB: 37, C: 5790, dp: 0.050, R: 0.0095,
+           T1: 7, T2: 25, K: [16000, 25000, 29000], K50: [13000, 18000, 23000],
+           dim: {out: 28, fl: 10, len: 45.5, Dfl: 93, Dcase: 72, pcdc: 82, nc: 8, sc: M5, pcdo: 32, no: 8, so: M6}}
+  CSG-25: {r: {50: [51, 72, 127, 242], 80: [82, 113, 178, 332], 100: [87, 140, 204, 369], 120: [87, 140, 217, 395], 160: [87, 140, 229, 408]}, nmax: 5600, nav: 3500, J: 4.13e-5, m: 1.5, M: 156, KB: 70, C: 9600, dp: 0.062, R: 0.0115,
+           T1: 14, T2: 48, K: [31000, 50000, 57000], K50: [25000, 34000, 44000],
+           dim: {out: 36, fl: 10, len: 52, Dfl: 107, Dcase: 86, pcdc: 96, nc: 10, sc: M5, pcdo: 42, no: 8, so: M8}}
+  CSG-32: {r: {50: [99, 140, 281, 497], 80: [153, 217, 395, 738], 100: [178, 281, 433, 841], 120: [178, 281, 459, 892], 160: [178, 281, 484, 892]}, nmax: 4800, nav: 3500, J: 1.96e-4, m: 3.2, M: 313, KB: 157, C: 15000, dp: 0.080, R: 0.013,
+           T1: 29, T2: 108, K: [67000, 110000, 120000], K50: [54000, 78000, 98000],
+           dim: {out: 45, fl: 12, len: 62, Dfl: 138, Dcase: 113, pcdc: 125, nc: 12, sc: M6, pcdo: 55, no: 8, so: M10}}
+  CSG-40: {r: {50: [178, 255, 523, 892], 80: [268, 369, 675, 1270], 100: [345, 484, 738, 1400], 120: [382, 586, 802, 1530], 160: [382, 586, 841, 1530]}, nmax: 4000, nav: 3000, J: 4.5e-4, m: 5.0, M: 450, KB: 265, C: 21300, dp: 0.096, R: 0.0145,
+           T1: 54, T2: 196, K: [130000, 200000, 230000], K50: [100000, 140000, 180000]}
+motor: # 400 V AC columns, p.33-47. M0 standstill Nm, Mp peak Nm, nN rpm, MN Nm, I0/Ip A, Kt Nm/A, Jb kgcm2 with brake, mb kg with brake, Mb brake Nm @120C, Lb mm with brake
+        # Ke mV/rpm (rms, line-line), R ohm ph-ph, L mH ph-ph, pp pole pairs, Jb kgcm2, sq/sh/d/pil/pcd/hole mm, trel/tapp ms, Pbr W
+  AM8021D: {Ke: 23, L: 21.6, pp: 3, M0: 0.50, Mp: 2.67, nN: 9000, MN: 0.50, I0: 1.60, Ip: 8.6,  Kt: 0.31, R: 12.8, Jb: 0.21, mb: 1.16, Mb: 2,   Lb: 146,   sq: 58,  sh: 20, d: 9,  pil: 40, pcd: 63,  hole: 5.5, trel: 25,  tapp: 8,  Pbr: 10}
+  AM8022E: {Ke: 25, L: 11.2, pp: 3, M0: 0.80, Mp: 4.18, nN: 9000, MN: 0.65, I0: 2.44, Ip: 12.6, Kt: 0.33, R: 5.1,  Jb: 0.33, mb: 1.66, Mb: 2,   Lb: 168,   sq: 58,  sh: 20, d: 9,  pil: 40, pcd: 63,  hole: 5.5, trel: 25,  tapp: 8,  Pbr: 10}
+  AM8023F: {Ke: 25, L: 8.7, pp: 3, M0: 1.20, Mp: 6.37, nN: 9000, MN: 0.90, I0: 3.40, Ip: 17.7, Kt: 0.35, R: 3.6,  Jb: 0.45, mb: 1.96, Mb: 2,   Lb: 190,   sq: 58,  sh: 20, d: 9,  pil: 40, pcd: 63,  hole: 5.5, trel: 25,  tapp: 8,  Pbr: 10}
+  AM8031D: {Ke: 50, L: 36, pp: 4, M0: 1.38, Mp: 6.07, nN: 6000, MN: 1.33, I0: 1.95, Ip: 10.7, Kt: 0.71, R: 12.6, Jb: 0.55, mb: 2.20, Mb: 2,   Lb: 168,   sq: 72,  sh: 30, d: 14, pil: 60, pcd: 75,  hole: 6,   trel: 25,  tapp: 8,  Pbr: 11}
+  AM8032E: {Ke: 56, L: 22.6, pp: 4, M0: 2.37, Mp: 11.66, nN: 6000, MN: 2.20, I0: 2.95, Ip: 17.2, Kt: 0.80, R: 6.5, Jb: 0.93, mb: 2.80, Mb: 2,   Lb: 194,   sq: 72,  sh: 30, d: 14, pil: 60, pcd: 75,  hole: 6,   trel: 25,  tapp: 8,  Pbr: 11}
+  AM8033F: {Ke: 57, L: 14, pp: 4, M0: 3.22, Mp: 17.71, nN: 6000, MN: 2.70, I0: 4.10, Ip: 24.6, Kt: 0.78, R: 3.9, Jb: 1.46, mb: 3.60, Mb: 3.5, Lb: 229,   sq: 72,  sh: 30, d: 14, pil: 60, pcd: 75,  hole: 6,   trel: 35,  tapp: 15, Pbr: 12}
+  AM8041E: {Ke: 56, L: 25, pp: 4, M0: 2.45, Mp: 9.14,  nN: 6000, MN: 2.31, I0: 3.00, Ip: 13.6, Kt: 0.81, R: 6.1, Jb: 1.73, mb: 3.60, Mb: 9,   Lb: 179.5, sq: 87,  sh: 40, d: 19, pil: 80, pcd: 100, hole: 7,   trel: 40,  tapp: 20, Pbr: 18}
+  AM8042F: {Ke: 68, L: 17.4, pp: 4, M0: 4.10, Mp: 18.90, nN: 5000, MN: 3.70, I0: 4.10, Ip: 22.7, Kt: 1.00, R: 3.7, Jb: 2.63, mb: 4.70, Mb: 9,   Lb: 209.5, sq: 87,  sh: 40, d: 19, pil: 80, pcd: 100, hole: 7,   trel: 40,  tapp: 20, Pbr: 18}
+  AM8043H: {Ke: 73, L: 11.7, pp: 4, M0: 5.65, Mp: 29.25, nN: 5000, MN: 4.90, I0: 5.40, Ip: 31.0, Kt: 1.04, R: 2.4, Jb: 3.52, mb: 5.80, Mb: 9,   Lb: 239.5, sq: 87,  sh: 40, d: 19, pil: 80, pcd: 100, hole: 7,   trel: 40,  tapp: 20, Pbr: 18}
+  AM8044J: {Ke: 70, L: 8, pp: 4, M0: 7.10, Mp: 37.80, nN: 5000, MN: 6.00, I0: 6.80, Ip: 40.0, Kt: 1.04, R: 1.5, Jb: 4.42, mb: 6.80, Mb: 9,   Lb: 269.5, sq: 87,  sh: 40, d: 19, pil: 80, pcd: 100, hole: 7,   trel: 40,  tapp: 20, Pbr: 18}
+  AM8051G: {Ke: 73, L: 14.4, pp: 4, M0: 4.90, Mp: 17.76, nN: 5000, MN: 4.40, I0: 4.75, Ip: 20.9, Kt: 1.03, R: 3.6, Jb: 2.91, mb: 4.90, Mb: 9,   Lb: 183.5, sq: 104, sh: 50, d: 24, pil: 95, pcd: 115, hole: 9,   trel: 40,  tapp: 20, Pbr: 18}
+  AM8052J: {Ke: 89, L: 10.5, pp: 4, M0: 8.20, Mp: 35.34, nN: 4000, MN: 6.90, I0: 6.30, Ip: 33.6, Kt: 1.30, R: 2.3, Jb: 4.75, mb: 6.60, Mb: 9,   Lb: 216.5, sq: 104, sh: 50, d: 24, pil: 95, pcd: 115, hole: 9,   trel: 40,  tapp: 20, Pbr: 18}
+  AM8053K: {Ke: 89, L: 6.6, pp: 4, M0: 11.4, Mp: 53.13, nN: 4000, MN: 8.35, I0: 8.80, Ip: 50.9, Kt: 1.29, R: 1.4, Jb: 7.04, mb: 8.40, Mb: 13,  Lb: 251.5, sq: 104, sh: 50, d: 24, pil: 95, pcd: 115, hole: 9,   trel: 45,  tapp: 20, Pbr: 17}
+  AM8054M: {Ke: 80, L: 4, pp: 4, M0: 13.8, Mp: 70.70, nN: 4000, MN: 7.30, I0: 12.4, Ip: 75.3, Kt: 1.11, R: 0.86, Jb: 9.66, mb: 10.1, Mb: 20, Lb: 284.5, sq: 104, sh: 50, d: 24, pil: 95, pcd: 115, hole: 9,   trel: 110, tapp: 40, Pbr: 24}
+drive: # p.47-53: rated/peak A rms at 8 kHz, 400 V; P kW; C uF
+  AX8108: {I: 8,  Ip: 20, C: 135, loss: [12, 11], w: 60}
+  AX8118: {I: 18, Ip: 40, C: 405, loss: [12, 10], w: 90}
+  AX8206: {I: 6,  Ip: 20, C: 135, loss: [12, 11], w: 60, ch: 2}
+  AX8620: {P: 10.7, Idc: 20, Idcp: 40, C: 405, Pbr_int: 75, Pbr_max: 21800, w: 60}
+  AX8640: {P: 21.4, Idc: 40, Idcp: 80, C: 625, Pbr_int: 125, Pbr_max: 43600, w: 90}
+brake: # INTORQ BFK458 catalogue 7/2010, p.10 torque grades, p.12-14: MK Nm at 100 rpm, QE J single stop, nmax rpm, J kgcm2 (aluminium rotor), m kg, da/h mm, bore max mm, t11/t12/t2 ms, P W, k3000 fraction at 3000 rpm
+  BFK458-06: {MK: 4,  QE: 3000,  nmax: 6000, J: 0.15, m: 0.75, da: 87,  h: 36.3, bore: 15, t11: 15, t12: 13, t2: 45, P: 20, k3000: 0.80}
+  BFK458-08: {MK: 8,  QE: 7500,  nmax: 5000, J: 0.61, m: 1.2,  da: 105, h: 42.8, bore: 20, t11: 15, t12: 16, t2: 57, P: 25, k3000: 0.78}
+  BFK458-10: {MK: 16, QE: 12000, nmax: 4000, J: 2.0,  m: 2.1,  da: 130, h: 48.4, bore: 20, t11: 28, t12: 19, t2: 76, P: 30, k3000: 0.76}
+  BFK458-12: {MK: 32, QE: 24000, nmax: 3600, J: 4.5, m: 3.5,  da: 150, h: 54.9, bore: 25, t11: 28, t12: 25, t2: 115, P: 40, k3000: 0.74}

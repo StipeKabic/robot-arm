@@ -1,0 +1,10 @@
+\ProvidesPackage{krdoc}
+\usepackage[a4paper,left=25mm,right=25mm,top=24mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{krstyle}
+\newcommand{\genpath}{../thesis/gen}\input{../thesis/gen/num.tex}
+\setstretch{1.1}\emergencystretch=2em\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\doctitle}{}\newcommand{\docno}{}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small KR-12/2000 \quad \doctitle}\fancyhead[R]{\small \docno\ \ Rev. A}\fancyfoot[C]{\small\thepage}
+\newcommand{\cover}[2]{{\raggedright\small KR-12/2000 six-axis camera robot\\[2mm]{\LARGE\bfseries #1\par}\vspace{2mm}\small Document \docno, revision A, status: release for prototype\par}\vspace{2mm}\hrule\vspace{3mm}#2\par\vspace{2mm}{\small\setstretch{.93}\tableofcontents}\clearpage}
+\newcommand{\warn}[1]{\par\smallskip\noindent\fcolorbox{black}{black!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\textbf{Warning.} #1}}\par\smallskip}
+\newcommand{\sign}{\rule{22mm}{.3pt}}

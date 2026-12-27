@@ -1,0 +1,38 @@
+\chapter{Introduction}\label{ch:intro}
+\section{The task}
+A camera on a robot arm can repeat a move exactly, at a speed no operator reaches, and as often as the scene needs it. Such machines exist, and they fall into two groups. An industrial arm for 12\,kg such as the FANUC M-20iD/12L weighs 250\,kg without a base \cite{fanuc}, so it needs a forklift and a strong floor. A light arm such as the UR20 weighs 64\,kg, and its two main axes turn at 120\,\dg/s \cite{ur20}. The brief behind this thesis lies between them. It asks for a six-axis arm of 104\,kg that carries a 12\,kg camera head at 1998\,mm and turns its main axes at up to 169\,\dg/s. The complete brief is in \cref{ch:req}.
+
+The task is awkward because the requirements pull against each other. Speed and reach raise the torque. Torque needs larger reducers and motors. Those are heavy, and they sit on the arm, where their mass raises the torque of every joint closer to the base. A first concept for the same brief \cite{brief} went through this loop and came out at 144.1\,kg for the arm and 405.5\,kg for the machine, which is 40\,kg and 113\,kg over the limits. It also left the usual list of open items, from fits and bolts to fatigue, stopping behaviour, electrical design and safety.
+
+\figfloat{.62}{hero}{The arm in a working pose, rendered from the CAD assembly.}
+
+\section{Aim}
+The aim is a complete design that meets every number of the brief at the same time, documented far enough that a workshop can build a prototype. That means purchased parts with order codes, manufacturing drawings, circuit diagrams, a controller that runs, and a safety file. It also means checking the design hard enough to find its faults before metal is cut.
+
+\section{Approach}
+The brief contains two budgets, mass and speed, and it says nothing about stiffness. For a camera arm that omission matters. An arm that meets its mass by being thin will swing for seconds after each move. I therefore treat stiffness as a third budget that receives whatever mass the drives leave over.
+
+The work follows the order in \cref{fig:flow}. The drives are chosen first because they make up more than half of the arm. The CAD model then replaces the estimated masses, the finite element models replace the estimated stiffness, and the checks run again with the better numbers. Everything is scripted. A change in one part of the CAD file runs through masses, selection, stress, fatigue, screws, brakes, controller parameters, simulation, drawings and the numbers in this text.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=7mm and 9mm]
+\node[box] (a) {Brief, load cases,\\reference duty};\node[box,right=of a] (b) {Drive selection\\tip to base};\node[box,right=of b] (c) {Spend remaining\\mass on stiffness};\node[box,right=of c] (d) {CAD model\\masses, inertias};
+\node[box,below=of d] (e) {FEM\\stress, compliance};\node[box,left=of e] (f) {Vibration, screws,\\fatigue, stops};\node[box,left=of f] (g) {Brakes, power,\\electrical design};\node[box,left=of g] (h) {Range and\\collision checks};
+\node[box,below=of h] (i) {Controller\\in C++};\node[box,right=of i] (j) {Simulation with\\elastic joints};\node[box,right=of j] (k) {Safety file,\\test plan};\node[box,right=of k] (l) {STEP, drawings,\\parts list, thesis};
+\draw[flow] (a)--(b);\draw[flow] (b)--(c);\draw[flow] (c)--(d);\draw[flow] (d)--(e);\draw[flow] (e)--(f);\draw[flow] (f)--(g);\draw[flow] (g)--(h);\draw[flow] (h)--(i);\draw[flow] (i)--(j);\draw[flow] (j)--(k);\draw[flow] (k)--(l);
+\draw[flow,dashed] (f.north) -- node[lab,right,pos=.35]{fault found} (c.south);
+\end{tikzpicture}
+\caption{Order of the work. The dashed arrow was used three times.}\label{fig:flow}\end{figure}
+
+\section{What is new in this work}
+\begin{enumerate}
+\item A selection procedure for serial arms that needs one pass over the joints and no iteration on the mass. The reason why this works is derived in \cref{sec:tip}, and the condition for it is checked.
+\item A second stage that converts leftover mass into stiffness by a simple rule, the gain in first natural frequency per kilogram.
+\item A chain from finite element unit loads to natural frequencies, screw loads and weld life that uses six load cases per part for every sample of the duty.
+\item Mechanical stops that absorb the full kinetic energy of each axis by crushing tubes, sized against the momentary torque of the reducer.
+\item A controller whose jerk phase is set to the period of the first vibration mode, and whose planner refuses moves that would hit the arm itself.
+\end{enumerate}
+None of the ingredients is exotic. The value is that they are applied to one machine with one consistent set of numbers.
+
+\section{Limits of the work}
+No prototype exists. Every value is calculated or simulated, and the text says so where it matters. Prices are my estimates. The safety file is written the way a manufacturer would write it, but only the manufacturer can finish it, with measured stopping times, certificates of the suppliers and a conformity assessment. \Cref{ch:ver} separates what is shown by calculation from what is still open.

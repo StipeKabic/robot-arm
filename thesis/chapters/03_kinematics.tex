@@ -1,0 +1,59 @@
+\chapter{Kinematics and concept}\label{ch:kin}
+\section{Arrangement of the axes}
+The arm has a vertical base axis, two parallel horizontal axes and a wrist whose three axes meet in one point. Brandst\"otter and co-authors call this an ortho-parallel basis with a spherical wrist \cite{brand}. I chose it for three reasons. The inverse kinematics has a closed solution with a known number of branches. The shoulder and elbow carry the weight in one plane, so the links bend mainly in one direction. The spherical wrist lets a camera rotate about a point without moving the main axes.
+
+A design with a parallelogram that keeps the elbow motor at the base would lower the inertia of the upper arm. I rejected it because the extra links and bearings weigh about as much as the elbow drive they remove, and they halve the range of J3.
+
+\figfloat{.98}{zero}{Zero pose with the link lengths in millimetres. All joint angles are zero with the arm stretched along the $x$ axis.}
+
+\section{Link lengths}
+Two lengths are fixed by the brief. The shoulder height is the difference between height and reach,
+\begin{equation}h_2 = 3200 - 1998 = 1202\ \text{mm},\end{equation}
+and the sum of the links is $a_2+d_4+d_6=1998$\,mm. The wrist length $d_6=150$\,mm is the shortest that holds the J6 motor and a CSG-17 unit. Between $a_2$ and $d_4$ I split almost equally, 940 and 908\,mm. Equal links give the largest dexterous volume. The upper arm is slightly longer because the J3 motor sits at its end, and a longer upper arm moves the forearm mass inward when the arm folds.
+
+The upper arm lies beside the turret and the forearm lies beside the upper arm. The offset cancels, so the wrist centre is in the plane of the J1 axis. This arrangement allows J2 to swing over the top and J3 to fold back to 150\dg.
+
+\section{Forward kinematics}
+I use screw axes in the zero pose \cite{lynch}. With the unit vector $\vect w_j$ of axis $j$ and a point $\vect p_j$ on it, the pose of body $j$ is the product
+\begin{equation}\mat T_j(\vect q)=\prod_{k=1}^{j}\begin{bmatrix}\mat R(\vect w_k,q_k)&\left(\mat I-\mat R(\vect w_k,q_k)\right)\vect p_k\\ \vect 0&1\end{bmatrix}.\end{equation}
+\Cref{tab:screws} holds the axes. All CAD parts are modelled in the zero pose in the same world frame, so a part mesh is placed by $\mat T_j$ without any local frames. That removed a whole class of sign errors.
+
+\begin{table}[htbp]\centering\small\caption{Joint axes in the zero pose. $x$ points forward, $y$ to the left, $z$ up.}\label{tab:screws}
+\begin{tabular}{@{}lccl@{}}\toprule Joint & $\vect w_j$ & $\vect p_j$ (m) & Positive direction\\\midrule
+J1 & $(0,0,1)$ & $(0,0,0)$ & turns left\\ J2 & $(0,-1,0)$ & $(0,0,1.202)$ & raises the arm\\ J3 & $(0,-1,0)$ & $(0.940,0,1.202)$ & raises the forearm\\
+J4 & $(1,0,0)$ & $(1.848,0,1.202)$ & rolls the forearm\\ J5 & $(0,-1,0)$ & $(1.848,0,1.202)$ & raises the camera\\ J6 & $(1,0,0)$ & $(1.848,0,1.202)$ & rolls the camera\\\bottomrule
+\end{tabular}\end{table}
+
+\section{Inverse kinematics}
+Pieper showed that a wrist with intersecting axes separates position from orientation \cite{pieper}. For a target flange pose $(\mat R,\vect p)$ the wrist centre is $\vect c=\vect p-d_6\,\mat R\,\vect e_x$. With $r=\pm\sqrt{c_x^2+c_y^2}$ and $s=c_z-h_2$, the main axes are
+\begin{align}
+q_1&=\operatorname{atan2}(c_y,c_x)+\{0,\pi\},\\
+\cos q_3&=\frac{r^2+s^2-a_2^2-d_4^2}{2a_2d_4},\qquad q_3=\pm\arccos(\cos q_3),\\
+q_2&=\operatorname{atan2}(s,r)-\operatorname{atan2}(d_4\sin q_3,\ a_2+d_4\cos q_3).
+\end{align}
+The rotation that is left for the wrist, $\mat R_w=\mat R_{123}^{\mathsf T}\mat R$, gives $q_4$, $q_5$ and $q_6$ with two signs of $q_5$. That makes eight branches. The controller evaluates all of them, removes those outside the joint ranges and picks the one closest to the present position. For $|\sin q_5|<10^{-6}$ the angles $q_4$ and $q_6$ are not unique, and the solver keeps the present $q_4$.
+
+The implementation is tested by a round trip. Random poses inside the joint ranges go through forward and inverse kinematics, and one branch must return the start angles. The same poses are compared between the Python and the C++ version.
+
+\section{Joint ranges}
+\tabfloat{joints}{Joint data. The last column is the angle where the crush element touches, calculated on the exact CAD solids.}
+The ranges in \cref{tab:joints} are a result as much as a choice. Full circles on J4 and J6 would be welcome for a camera operator. They would leave no room for a mechanical stop, and the cable bundle through the wrist would need a rotary joint. I therefore cut J4 to $\pm155$\dg\ and J6 to $\pm150$\dg. A camera that has to roll further can be mounted turned by 90\dg.
+
+\section{Workspace}
+\Cref{fig:workspace} shows the result of \V{ws.n} random poses. The camera head is modelled as a box of $300\times220\times220$\,mm in front of the flange. In \V{ws.free}\,\% of the poses nothing touches. Another \V{ws.floor}\,\% only touch the floor, and \V{ws.self}\,\% are contacts of the machine with itself, most of them between the camera and the pedestal. The highest flange point found is \V{ws.zmax}\,m and the widest \V{ws.rmax}\,m, which confirms the two geometric numbers of the brief by an independent route.
+\figfloat{.98}{workspace}{Left, density of collision-free flange positions in the plane of the arm. Right, bodies that touch each other, as a share of all random poses.}
+
+Singular poses are part of any arm of this type. The wrist is singular at $q_5=0$, the elbow at $q_3=0$, and the shoulder when the wrist centre is above the base. With lengths scaled by 0.3\,m, \V{ws.sing}\,\% of the random poses have a smallest singular value below 0.05. Straight-line moves through such poses are refused by the planner when they would exceed a joint speed.
+
+\section{Concept decisions}
+\begin{table}[htbp]\centering\small\caption{Main concept decisions.}\label{tab:concept}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule Question & Choice & Reason\\\midrule
+Reducers J1 to J3 & cycloidal, Nabtesco RV-N & high tilting stiffness, integrated output bearing, high shock torque\\
+Reducers J4 to J6 & strain wave, Harmonic Drive CSG-2UH & low mass and no backlash at the wrist\\
+Motors & Beckhoff AM8000 with one-cable feedback & one cable per axis through the arm, brake and safe encoder available\\
+Second brake & spring-applied brake on the input shaft of J1 to J3 & two independent channels against a falling arm\\
+Links & welded aluminium box and tube & best stiffness for the mass at this size\\
+J5 drive & toothed belt 1:1 beside the wrist & keeps the wrist short, the motor lies across the arm\\
+Cables & inside the arm, wide loops at each joint & nothing can catch on scenery\\
+Base & steel column, 650\,mm square plate & height is fixed, mass budget allows steel\\\bottomrule
+\end{tabularx}\end{table}

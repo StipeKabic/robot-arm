@@ -1,0 +1,17 @@
+Cable,From,To,Type,Length m,Remark
+W11,A2 axis 1,M1,"OCT motor cable 4G1.5 + (2x0.75) + (2x AWG22), drag chain and torsion rated",9.3,"shield on both ends, full contact"
+W12,A2 axis 2,M2,"OCT motor cable 4G1.5 + (2x0.75) + (2x AWG22), drag chain and torsion rated",9.9,"shield on both ends, full contact"
+W13,A3 axis 1,M3,"OCT motor cable 4G1.5 + (2x0.75) + (2x AWG22), drag chain and torsion rated",11.2,"shield on both ends, full contact"
+W14,A3 axis 2,M4,"OCT motor cable 4G1.5 + (2x0.75) + (2x AWG22), drag chain and torsion rated",11.9,"shield on both ends, full contact"
+W15,A4 axis 1,M5,"OCT motor cable 4G1.5 + (2x0.75) + (2x AWG22), drag chain and torsion rated",12.5,"shield on both ends, full contact"
+W16,A4 axis 2,M6,"OCT motor cable 4G1.5 + (2x0.75) + (2x AWG22), drag chain and torsion rated",12.8,"shield on both ends, full contact"
+W21,K21 EL2912,Y1 BFK458 J1,"3G1.0 PUR, robot rated",9.3,"1.0 A at 24 V, drop 0.36 V"
+W22,K22 EL2912,Y2 BFK458 J2,"3G1.0 PUR, robot rated",9.9,"1.7 A at 24 V, drop 0.66 V"
+W23,K23 EL2912,Y3 BFK458 J3,"3G1.0 PUR, robot rated",11.2,"1.0 A at 24 V, drop 0.44 V"
+W01,mains outlet 3/N/PE 400 V 16 A,Q1,H07RN-F 5G2.5,5.0,CEE plug 16 A
+W31,"S1, S2",K11 EL1904,4 x (4x0.5) shielded,15.0,"two-channel, test pulses"
+W32,B1 gate switch,K12 EL1904,8x0.34 M12,15.0,"coded RFID switch, two OSSD"
+W33,P1 pendant,X3,12x0.25 + Cat 5e,10.0,"to K12 and K13: S3 e-stop, S4 enabling switch, S5 mode key"
+W41,X17 cabinet,X7 flange,"12x0.25 + 75 ohm coax + Cat 6A, torsion rated",13.5,"camera, lens and video, customer interface"
+W51,PE bar,pedestal M10,H07V-K 16 mm2 green-yellow,9.0,equipotential bonding
+W52,pedestal,"turret, upper arm, forearm",6 mm2 braid across each joint,0.4,bonding across the reducer grease film

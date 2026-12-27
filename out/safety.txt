@@ -1,0 +1,10 @@
+SF1 Emergency stop PLr d PFHd 6.59e-08 PL e
+SF2 Guard door PLr d PFHd 6.98e-08 PL e
+SF3 Enabling device PLr d PFHd 1.04e-07 PL d
+SF4 Reduced speed PLr d PFHd 1.65e-07 PL d
+SF5 Joint range PLr d PFHd 1.65e-07 PL d
+SF6 Holding of J1 to J3 PLr d PFHd 4.98e-08 PL e
+SF7 Holding of J4 to J6 PLr c PFHd 1.19e-07 PL d
+SF8 No unexpected start PLr d PFHd 6.48e-08 PL e
+SF9 Mode selection PLr d PFHd 2.09e-08 PL e
+{'ts': 0.77, 'tr': 0.034, 'T': 0.804, 'reach': 2.298, 'fence': 2.798, 'S_door': 2.136, 'ss1': 0.9, 's_arm': 2.645} SLS deg/s [1.64 1.64 2.09 2.01 2.01 2.6 ]

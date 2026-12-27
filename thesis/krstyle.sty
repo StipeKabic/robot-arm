@@ -1,0 +1,21 @@
+\ProvidesPackage{krstyle}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}\usepackage{microtype}
+\usepackage{amsmath,amssymb,bm,mathtools}\usepackage{graphicx}\usepackage{booktabs,longtable,tabularx,array}
+\usepackage{xcolor}\usepackage{caption,subcaption}\usepackage{enumitem}\usepackage{float}\usepackage{pdfpages}\usepackage{setspace}\usepackage{fancyhdr}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning,calc,fit,shapes.geometric,backgrounds}
+\usepackage{listings}\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,breaklines=true,frame=single,rulecolor=\color{black!20},xleftmargin=2mm,framexleftmargin=2mm,keywordstyle=\bfseries,commentstyle=\color{black!55}}
+\usepackage[hyphens]{url}\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black!75,urlcolor=black!75]{hyperref}\usepackage[nameinlink]{cleveref}
+\captionsetup{font=small,labelfont=bf,margin=6mm}\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\graphicspath{{fig/}{../thesis/fig/}}
+\providecommand{\textdegree}{\ensuremath{^\circ}}\newcommand{\dg}{\textdegree}
+\makeatletter
+\newcommand{\defn}[2]{\expandafter\gdef\csname kr@#1\endcsname{#2}}
+\newcommand{\V}[1]{\@ifundefined{kr@#1}{\PackageError{krstyle}{undefined number #1}{}}{\csname kr@#1\endcsname}}
+\makeatother
+\newcommand{\tabin}[1]{\input{\genpath/tab_#1.tex}}
+\newsavebox{\krbox}\newcommand{\fitbox}[1]{\sbox{\krbox}{#1}\ifdim\wd\krbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\krbox}}\else\usebox{\krbox}\fi}
+\newcommand{\tabfloat}[3][htbp]{\begin{table}[#1]\centering\caption{#3}\label{tab:#2}\fitbox{\tabin{#2}}\end{table}}
+\newcommand{\figfloat}[4][htbp]{\begin{figure}[#1]\centering\includegraphics[width=#2\linewidth]{#3}\caption{#4}\label{fig:#3}\end{figure}}
+\newcommand{\vect}[1]{\bm{#1}}\newcommand{\mat}[1]{\bm{#1}}
+\tikzset{box/.style={draw=black!55,rounded corners=2pt,align=center,font=\footnotesize,inner sep=5pt,fill=white},flow/.style={-{Stealth[length=5pt]},draw=black!60},grp/.style={draw=black!25,fill=black!3,rounded corners=4pt,inner sep=8pt},lab/.style={font=\scriptsize,text=black!65}}

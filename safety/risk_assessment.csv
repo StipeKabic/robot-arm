@@ -1,0 +1,25 @@
+No.,Life phase,Hazard,S,F,P,PLr,Measures,Safety function,Residual risk
+H01,Automatic,"Impact or crushing by the moving arm, flange speed up to 5.9 m/s from J1 alone",2,1,2,d,"Fence 2.2 m high all round, locked door, emergency stops","SF1, SF2",Low
+H02,Automatic,Person locked in when automatic mode starts,2,1,2,d,"Reset button outside with view of the whole cell, escape release on the inside of the door, warning 3 s before the first move","SF2, SF8",Low
+H03,Manual,"Impact during teaching, operator within reach",2,1,2,d,"Reduced speed, enabling device, 0.5 m free space to walls, training","SF3, SF4","Medium, warning in manual"
+H04,Manual,Crushing between upper arm and turret or between forearm and upper arm,2,1,2,d,"Self-collision check in the planner, reduced speed, pinch points marked, gaps of 25 mm kept at the hubs","SF3, SF4","Medium, warning in manual"
+H05,All,Arm falls after loss of power or brake wear,2,1,2,d,"Two brakes on each of J1 to J3, daily brake test, 24 V buffered",SF6,Low
+H06,All,Wrist or camera drops after brake failure on J4 to J6,1,2,2,c,"Motor brake with daily test, no work under the camera without support",SF7,Low
+H07,All,Camera head comes loose and is thrown,2,1,2,d,"Four M6 12.9 screws with 15 Nm in the ISO 9409-1-63-4-M6 flange, safety cable to flange for the head, torque check in the pre-use list",,Low
+H08,All,Arm runs through its end position after a control fault,2,1,2,d,"SLP, crush tubes and pads that absorb the full kinetic energy",SF5,Low
+H09,All,Tipping of the base,2,1,1,c,"Eight M16 floor anchors, foundation plan, no operation without anchors",,Low
+H10,All,Electric shock from 400 V or the 678 V DC link,2,1,2,d,"IP54 cabinet with key, protective conductor test, discharge time label, RCD type B upstream if required by the site",,Low
+H11,All,Touch voltage because of leakage current above 10 mA,2,1,2,d,"Protective conductor 10 mm2 or a second conductor, IEC 60204-1 clause 8.2.6",,Low
+H12,All,"Burn on motor housings, up to 100 C surface",1,1,1,a,"Belt cover and neck covers, hot-surface labels, 30 min cooling before service",,Low
+H13,Maintenance,"Stored gravity energy when a gearbox, motor or brake is removed",2,1,2,d,"Service bracket KR-901, stand under the wrist, work instruction with sequence, brake lock-out",,"Medium, warning in manual"
+H14,Maintenance,Unexpected start during service,2,1,2,d,"Lockable main switch, STO, lock-out procedure",SF8,Low
+H15,Maintenance,Pinch at the J5 belt drive,1,1,1,a,Fixed cover with captive screws,,Low
+H16,Maintenance,"Grease under pressure, skin contact",1,1,1,a,"Gloves, grease quantities in the manual, vent screw open",,Low
+H17,Transport,Load falls or arm folds during lifting,2,1,2,d,"Three slings to an approved lift plan, transport pose, brakes closed, bracket KR-901 fitted",,Low
+H18,Setup,Wrong payload data lead to overload or tracking error,2,1,1,c,"Controller weighs the payload before the first move and refuses an entry that is more than 3 kg off, torque limit in the planner",SF4,Low
+H19,Automatic,Cable is torn off and hits a person or causes a short circuit,1,1,2,b,"Dress pack with strain relief, joint ranges limited to 300 degrees, fuses, fence",,Low
+H20,All,Fire from a cable fault or overheated motor,2,1,1,c,"Fuses and circuit breakers per loop impedance calculation, motor temperature model in the drive, cable IEC 60332-1",,Low
+H21,All,EMC disturbance of drives or camera equipment,1,1,2,b,"Shielded motor cable with 360 degree clamp, mains filter, test IEC 61800-3 C3",,Low
+H22,All,Manipulated or wrong software,2,1,2,d,"Signed boot project, safety project with checksum and password, network without direct internet access, user roles",,Low
+H23,Manual,Person cannot be freed after being trapped without power,2,1,2,d,"Brake release box with battery for one joint at a time, support instruction, free zone on both sides of the arm",,"Medium, warning in manual"
+H24,Automatic,Filming with people inside the fence,2,2,2,e,Not permitted. The safety concept does not cover people in the working space during automatic mode,,Excluded by intended use

@@ -1,0 +1,58 @@
+\chapter{Control software}\label{ch:control}
+\section{Architecture}
+The arm uses drives that accept a position set point every millisecond over EtherCAT and close the position, speed and current loops themselves. The controller computes the set points. \Cref{fig:arch} shows the parts. The core is a C++17 library without dependencies. It has one class with one function for the real-time task and knows nothing about TwinCAT. That makes it possible to run the same compiled code in the unit tests, in the simulation of \cref{ch:sim} and in the machine.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=6mm and 8mm]
+\node[box] (ui) {Operator panel,\\camera software};\node[box,right=12mm of ui] (cmd) {Move command\\PTP, LIN};\node[box,right=of cmd] (plan) {Planner\\limits, torque, collision};\node[box,right=of plan] (rt) {Real-time step\\1 ms};
+\node[box,below=12mm of rt] (drv) {Six drives\\position, speed, current};\node[box,left=of drv] (saf) {Safety controller\\TwinSAFE};\node[box,left=of saf] (brk) {Brakes\\two channels};\node[box,below=8mm of drv] (mot) {Motors, encoders};
+\draw[flow] (ui)--(cmd);\draw[flow] (cmd)--(plan);\draw[flow] (plan)--(rt);\draw[flow] ([xshift=-3mm]rt.south)--node[lab,left]{EtherCAT}([xshift=-3mm]drv.north);\draw[flow] ([xshift=3mm]drv.north)--([xshift=3mm]rt.south);\draw[flow] (saf)--node[lab,above]{STO}(drv);\draw[flow] (saf)--(brk);\draw[flow] (drv)--(mot);
+\begin{scope}[on background layer]\node[grp,fit=(cmd)(plan)(rt),label={[lab]above:C++ core}] {};\end{scope}
+\end{tikzpicture}\caption{Control architecture. The safety controller works independently of the C++ core.}\label{fig:arch}\end{figure}
+
+\section{State machine}
+The class has eight states. \Cref{fig:states} shows them. Two transitions need care. When the arm is switched on, the drives first take over the weight with the feedforward torque, and only then the brakes open. When it is switched off, the brakes close first and the drives stay on for 0.25\,s. In both cases the camera must not drop, not even by a millimetre.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=9mm and 11mm]
+\node[box] (off) {Off};\node[box,right=of off] (en) {Enabling};\node[box,right=of en] (rb) {Releasing brakes};\node[box,right=of rb] (rd) {Ready};\node[box,below=of rd] (mv) {Moving};\node[box,left=of mv] (st) {Stopping};\node[box,left=of st] (cb) {Closing brakes};\node[box,left=of cb] (fl) {Fault};
+\draw[flow] (off)--(en);\draw[flow] (en)--(rb);\draw[flow] (rb)--(rd);\draw[flow] ([xshift=2mm]rd.south)--([xshift=2mm]mv.north);\draw[flow] ([xshift=-2mm]mv.north)--([xshift=-2mm]rd.south);\draw[flow] (mv)--(st);\draw[flow] (st)--(cb);\draw[flow] (st.north) to[bend left=8] (rd.south west);\draw[flow] (cb.north) to[bend right=12] (off.south east);\draw[flow] (fl)--node[lab,left]{reset}(off);
+\end{tikzpicture}\caption{States of the controller. Every powered state can also change to Fault.}\label{fig:states}\end{figure}
+The drives follow the CiA 402 profile \cite{iec618007}. A decoder translates the status words, and the controller writes control word, target position, velocity offset and torque offset in cyclic synchronous position mode.
+
+\section{Planning a move}
+A move is planned completely before it starts. This takes a few milliseconds, in the non-real-time part, and it allows the controller to refuse a bad move instead of stopping in the middle of a take. The planner checks four things.
+\begin{enumerate}
+\item The target and all points of the path lie inside the joint ranges. For straight lines the inverse kinematics stays on one branch, and no joint exceeds its speed.
+\item The motor torque from \cref{eq:eom} stays below 90\,\% of the peak torque at 200 points. If it does not, the planner lowers the acceleration and tries again.
+\item The arm keeps a distance of 20\,mm from itself, the pedestal and the floor.
+\item The path parameter obeys the jerk rule of \cref{sec:jerk}.
+\end{enumerate}
+Straight lines interpolate the orientation about a fixed axis. A stop during a move slows the path clock and leaves the path itself alone.
+
+\section{Self-collision check}
+A check against the CAD solids takes seconds per pose. The controller needs an answer in less than a millisecond. I replaced the solids by \V{cap.n} capsules, cylinders with round ends. The distance of two capsules is the distance of two line segments minus two radii, and the closest points of two segments have a closed formula \cite{ericson}. The capsules are fitted automatically. Each part is cut into convex pieces, and each piece gets the capsule with the smallest volume that contains it, so the capsule model is always larger than the CAD model.
+\begin{figure}[htbp]\centering\includegraphics[width=.44\linewidth]{capsules_ref}\hfill\includegraphics[width=.44\linewidth]{capsules}\caption{CAD model and capsule model in the same pose. The green bars stand for the camera head.}\label{fig:capsules}\end{figure}
+
+The capsule model was compared with a separate collision model made of convex hulls. Among \V{ws.n} random poses the hull model found \V{cap.contacts} contacts, and the capsules missed \V{cap.miss} of them. The capsules refuse \V{cap.false}\,\% of all poses although nothing touches. This is the price of a safe approximation. One check takes about \V{cap.us}\,µs, and a move is checked at steps of 18\,mm or less. Two pairs in the wrist are left out, because the hull model shows that they cannot touch anywhere in the joint range. A larger camera than the assumed box requires a repetition of that study.
+
+This check is a function of the machine. It protects the arm, and it is not a safety function that protects people.
+
+\section{Payload check}\label{sec:payload}
+Wrong payload data makes the arm dip when the brakes open and overshoot at the end of a move. The controller therefore weighs the payload. When the arm stands still after the brakes have opened, it takes the motor torque of J2 and J3, subtracts the weight of the arm from the model, and solves for the mass at the flange by least squares. If this mass differs from the entered value by more than 3\,kg, it refuses the first move. Static friction in the reducers limits the accuracy, so a smaller difference is not reported. With the arm upright the payload loads neither joint and the check is skipped. In a set of random poses the estimate was possible in about 70\,\%.
+
+\section{Feedforward}
+The drives receive the motor torque from the dynamic model as an offset. The model includes gravity, inertia, coupling and the efficiency of the reducers. The feedback loop then handles only the errors of the model. Without the feedforward the following error during acceleration would be several times larger, because the position loop has to stay slow. Its bandwidth is limited by the first natural frequency of the arm.
+
+\section{Tests}
+The test program checks the C++ core against reference values from the Python model, for \V{ct.n} single comparisons with \V{ct.fail} failures. The two programs were written from the same equations, but the kinematics and dynamics use different algorithms, so a common sign error is unlikely. The tests cover
+\begin{itemize}
+\item forward kinematics and torque at 400 random states,
+\item the round trip through the inverse kinematics at 20,000 poses,
+\item limits of speed, acceleration and torque in 400 random moves,
+\item straight lines, including those that must be refused,
+\item all state transitions, faults, following error and both stop requests,
+\item known collision poses,
+\item the payload estimate and the refusal of a wrong entry.
+\end{itemize}
+A second build runs the same tests with the address and undefined-behaviour sanitizers and reports no error. The real-time function needs about 2\,µs on a laptop. The library, tests and generated parameters have about \V{loc.cpp} lines.
+
+The connection to TwinCAT has two layers. The adapter translates commands and process data, and it runs and is tested on any computer. It plans a move on a copy of the controller in a slower task, because planning takes longer than one cycle. The 1\,ms task takes over the finished plan only if the arm still stands at its start. A test with two threads and the thread sanitizer reports no data race. The outer layer is the TcCOM module that TwinCAT loads. I could not compile it, because that needs the TwinCAT tools on Windows, and its source says so.

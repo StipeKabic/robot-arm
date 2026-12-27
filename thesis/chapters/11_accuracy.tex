@@ -1,0 +1,18 @@
+\chapter{Accuracy}\label{ch:acc}
+\section{Repeatability and accuracy}
+ISO 9283 \cite{iso9283} separates the two. Repeatability says how closely the arm returns to the same point. Accuracy says how closely it reaches a point given in coordinates. A camera move that was taught by hand needs only the first. A move that comes from animation software needs both.
+
+\section{Error model}
+The error at the flange is a linear function of small errors at each interface. There are seven interfaces from the floor to the flange, each with three translations and three rotations. Their tolerances come from the drawings and the reducer data. The three standard deviations of position are between 0.03 and 0.10\,mm and of angle between 0.25 and 0.35\,mrad. I drew 200 machines at random from these tolerances, gave each a stiffness that differs from the model by 10\,\% (one standard deviation), and evaluated 200 poses per machine.
+\figfloat{.82}{accuracy}{Position error at the flange for 200 random machines and 200 poses each, on a logarithmic axis.}
+
+\Cref{fig:accuracy} shows three stages. As built, the mean error is \V{acc.raw.mean}\,mm, and most of it is sag. The stretched arm sags by \V{sag.str}\,mm. The elastic model of \cref{ch:struct} can predict this and correct the set points, which lowers the mean to \V{acc.comp.mean}\,mm. A calibration then identifies the geometry \cite{mooring}. It uses 60 poses and a laser tracker with 0.025\,mm noise per axis. The remaining mean error is \V{acc.cal.mean}\,mm, with 95\,\% of the values below \V{acc.cal.p95}\,mm. What is left comes mostly from the transmission error of the reducers, which a geometric model cannot learn.
+
+\section{Repeatability}
+The repeatability depends on the scatter of the reducers and the friction in the arm. Nothing in a catalogue gives this number directly. I assumed a scatter of 4 arcsec for the cycloidal and 5 arcsec for the strain wave reducers, one standard deviation, for a target that is always approached from the same side. The repeatability of ISO 9283, mean plus three standard deviations, is then between \V{rp.min} and \V{rp.max}\,mm, depending on the pose. This is an estimate. It is the first number that I would measure on a prototype.
+
+\section{Heat}
+The arm is made of aluminium and grows by 23\,µm per metre and kelvin. A uniform change of 10\,K moves the stretched flange by \V{therm}\,mm. The motors heat the arm unevenly, so the real drift during the first hour will be of this order. The manual recommends 30 minutes of warm-up and a check of a reference point before a precise job. A studio that needs less drift can mount a reference target at the base and let the controller correct the zero positions.
+
+\section{Stiffness under load}
+A force of 100\,N at the flange moves it by \V{c.str}\,mm with the arm stretched and by \V{c.work}\,mm in a folded working pose. Changing a lens of 2\,kg therefore moves the frame by about 0.3\,mm. The payload data in the controller should be updated when the camera changes.

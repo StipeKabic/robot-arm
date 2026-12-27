@@ -1,0 +1,16 @@
+cross-language: 400 samples, position 1.5e-11 m, torque 1.8e-07 Nm
+inverse kinematics: 20000 poses, worst residual 3.6e-12 m, 0 missed
+PTP: 400 random moves, peak motor torque 0.949 of limit, speed 1.000 of limit
+LIN: 244 planned, 156 rejected (limits, singularity, branch), path deviation 2.1e-15 m, joint speed 1.000 of limit
+SS1 ramp: 675 ms, peak acceleration 0.99 of the programmed limit
+payload estimate: possible in 1439 of 2000 random poses
+cycle time (LIN, this computer, no real-time kernel): mean 1.90 us, worst 11 us over 40000 cycles
+806289 checks passed, 0 failed
+cross-language: 400 samples, position 1.5e-11 m, torque 1.8e-07 Nm
+inverse kinematics: 20000 poses, worst residual 3.6e-12 m, 0 missed
+PTP: 400 random moves, peak motor torque 0.949 of limit, speed 1.000 of limit
+LIN: 244 planned, 156 rejected (limits, singularity, branch), path deviation 2.1e-15 m, joint speed 1.000 of limit
+SS1 ramp: 675 ms, peak acceleration 0.99 of the programmed limit
+payload estimate: possible in 1439 of 2000 random poses
+cycle time (LIN, this computer, no real-time kernel): mean 5.59 us, worst 68 us over 40000 cycles
+806289 checks passed, 0 failed

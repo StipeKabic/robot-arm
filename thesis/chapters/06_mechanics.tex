@@ -1,0 +1,51 @@
+\chapter{Mechanical design}\label{ch:mech}
+\section{Overview}
+The CAD model is a script of about 300 lines that builds every part as a solid with CadQuery \cite{cadquery}. Purchased parts are envelopes with the correct flanges, holes and mass. The model gives masses, centres of gravity and inertias, which replace the estimates used in the first selection. \Cref{tab:massbody,tab:massgroups} show the result, and \cref{fig:massbars} shows where the mass sits. The six reducers alone weigh almost as much as all structural parts together.
+\tabfloat{massbody}{Mass and centre of gravity of the bodies in the zero pose.}
+\tabfloat{massgroups}{Mass by group.}
+\figfloat{.72}{massbars}{Mass groups of the arm.}
+
+The arm weighs \V{m.arm}\,kg, which leaves \V{m.armres}\,kg to the limit. The total of \V{m.tot}\,kg leaves \V{m.totres}\,kg. I did not spend the reserve in the pedestal, because a heavier column would not raise the first mode much. It can take paint, labels, dress packs and whatever the workshop changes.
+
+\section{Base axis J1}
+The column is a steel tube of $273.1\times8$\,mm welded to a $650\times650\times30$\,mm foot plate and a machined head plate. Four gussets stiffen the lower end. The J1 housing carries the RV-60N reducer with its output flange facing up. Below the reducer a wall separates the grease space from the brake, and a shaft seal runs on the pinion shaft. The external brake sits under that wall and the motor under the brake, so both hang inside the column where nobody can touch them. They come out downwards after the housing has been lifted off.
+\figfloat{.72}{sec_j1}{Section through the J1 axis. Cut faces of manufactured parts are shown in yellow, those of purchased parts in grey and red.}
+
+The pinion shaft is a single piece. The gear teeth, the seal seat, the hub seat of the brake and the clamping bore for the motor shaft are all on it. A coupling would have added length, mass and one more spring. The price is that the motor shaft must run true to the pinion within 0.03\,mm, which sets the tolerance on the motor plate. \Cref{tab:shafts} shows that the root of the teeth is not critical.
+\tabfloat{shafts}{Input shafts with pinion, case-hardened steel 18CrNiMo7-6. The torque is the larger of the motor peak torque and 1.5 times the brake torque.}
+
+\section{Shoulder J2}
+The turret is one block of EN AW-7075-T651. Its lower face bolts to the J1 reducer, its side face carries the RV-125N reducer of J2. The arrangement inside repeats J1 with a larger brake of size 12. The motor points away from the arm and works as a small counterweight about J1.
+\figfloat{.72}{sec_j2}{Section through the J2 axis, seen from above.}
+
+The upper arm is clamped to the output flange of the reducer with 21 screws M10 through a hardened ring. The first drawing had a plain washer per screw. The ring replaced them because the pressure under the screw heads on the aluminium was above its limit after the hard-stop case was added.
+
+\section{Upper arm and elbow J3}
+The upper arm is a welded box of $160\times120\times6$\,mm with a machined hub at each end. The J3 reducer sits in the outer hub with its case fixed to the upper arm, so the reducer, the brake and the motor of J3 belong to the upper arm. That is the arrangement assumed in \cref{sec:tip}. The forearm bolts to the reducer output.
+\figfloat{.72}{sec_j3}{Section through the J3 axis, seen from above.}
+
+The hubs are forgings or thick plate with a hollow nose that has the same section as the box. The weld lies 300\,mm from the J2 axis, where the stress is even around the section. The first version had the weld next to the hub. \Cref{sec:weld} explains why it had to move.
+
+\section{Forearm and wrist}
+The forearm is a tube of $130\times5$\,mm. A round tube is right here because J4 twists it and the weight bends it in changing directions. The J4 motor and reducer sit inside its front end.
+\figfloat{.98}{sec_wrist}{Section through the wrist, seen from above.}
+
+The wrist body is a U-shaped part of EN AW-7075. The J5 motor lies across the arm and drives the CSG-25 unit through a toothed belt under a cover. The J6 unit holds the last motor and a CSG-17 with the tool flange. The distance from the J5 axis to the flange is 150\,mm. The tool flange follows ISO 9409-1-63-4-M6 \cite{iso9409} with a centring bore and a locating hole.
+
+\section{Mechanical stops}\label{sec:stopdesign}
+Every axis has a mechanical stop. On J1 to J3 the stop is a pair of posts with aluminium tubes that crush axially. On J4 to J6 a hardened pin meets a polyurethane pad. The sizing is in \cref{sec:hard}.
+
+The stop of J2 is a good example of what a drawing does not show. In the first version a block on top of the turret should have caught a lug on the shoulder hub. Section views looked fine. The exact range check of \cref{sec:range} then moved the solids against each other and found that the box of the upper arm would hit this block between 20\dg\ and 153\dg, in the middle of the working range. The new stop sits at the bottom of the turret, where the arm passes only at the ends of its travel (\cref{fig:stop}).
+\begin{figure}[htbp]\centering\includegraphics[width=.46\linewidth]{stop_cut}\hfill\includegraphics[width=.46\linewidth]{stop_outer}\caption{Mechanical stop of J2 at $-47$\dg. Left, a section with the finger of the upper arm, the two crush tubes and the fixed wedge. Right, the same pose from outside.}\label{fig:stop}\end{figure}
+
+\section{Bolted joints}
+All 24 screw groups are calculated with VDI 2230-1 \cite{vdi2230}. The loads are the joint wrenches of every sample of the duty and the peak moves, moved to the bolt plane. For a bolt circle of diameter $D_p$ with $n$ screws, the working load and the clamp load needed against slip are
+\begin{equation}F_A=\frac{4M_b}{nD_p}+\frac{|F_a|}{n},\qquad F_K=\frac{1}{n\mu}\left(\frac{2|M_t|}{D_p}+F_q\right),\end{equation}
+and the safety against slip includes the scatter of tightening $\alpha_A=1.4$ and the loss by embedding $F_Z$,
+\begin{equation}S_G=\frac{F_M/\alpha_A-F_Z}{F_K+(1-\Phi)F_A}.\end{equation}
+The friction in the joint is $\mu=0.15$, which requires clean and dry faces. The smallest value in operation is \V{bolt.sg}. At a mechanical stop the full momentary torque passes through the screws, and the smallest safety is \V{bolt.stop}. \Cref{tab:bolts} in the appendix lists all groups. The reducer flange screws use the preload that Nabtesco prescribes.
+
+\section{Covers, seals and cables}
+Thin aluminium covers close the hubs and the neck of the turret. The reducers are filled with the grease of their makers. A radial seal on each input shaft and a flat seal on each hub cover keep it in. The design has no protection class against water. It is made for studios.
+
+The cables run inside the column, through the turret, along the outside of the shoulder hub in a protected loop, through the box and the tube to the wrist. Each loop allows the joint range with a bending radius of at least ten times the diameter. I calculated lengths and masses, and I have not tested a loop. Cable life under torsion is one of the points a prototype must answer.

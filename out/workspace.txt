@@ -1,0 +1,29 @@
+288 convex pieces
+{
+ "n": 240000,
+ "free": 0.8299583333333334,
+ "floor": 0.07410416666666667,
+ "self": 0.0959375,
+ "pairs": {
+  "floor / flange and camera": 0.10865,
+  "floor / J6 unit": 0.066875,
+  "floor / wrist": 0.0611125,
+  "pedestal / flange and camera": 0.0536875,
+  "pedestal / wrist": 0.04785,
+  "pedestal / J6 unit": 0.044741666666666666,
+  "floor / forearm": 0.023579166666666665,
+  "pedestal / forearm": 0.023141666666666668,
+  "base / upper arm": 0.020408333333333334,
+  "forearm / flange and camera": 0.009670833333333333,
+  "base / wrist": 0.006,
+  "base / flange and camera": 0.0057,
+  "base / J6 unit": 0.0029291666666666667,
+  "turret / flange and camera": 0.0019875,
+  "base / forearm": 0.0015666666666666667,
+  "upper arm / flange and camera": 0.0013291666666666666
+ },
+ "near_sing": 0.2302625,
+ "zmin_free": 0.09082119462165616,
+ "zmax": 3.198985041923866,
+ "rmax": 1.9979523337537035
+}

@@ -1,0 +1,8 @@
+Fuse,Circuit,Load A,Breaker A
+F11,AX8620 and AX8206 control supply,1.02,6
+F12,"Holding brakes in the motors, through the AX bridge",2.52,6
+F13,External brakes Y1 to Y3 through EL2912,3.7,6
+F14,IPC and operator panel,2.5,6
+F15,TwinSAFE and standard I/O,1.0,4
+F16,"Sensors, gate switch, lamps",0.8,2
+F17,Camera and lens control outlet at the flange,2.0,4

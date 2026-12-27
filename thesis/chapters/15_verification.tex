@@ -1,0 +1,51 @@
+\chapter{Verification status}\label{ch:ver}
+\section{Three levels of evidence}
+A design can be right on paper and wrong in the workshop. \Cref{tab:status} sorts the claims of this thesis by the evidence behind them. Level 1 is a calculation by one method. Level 2 is a result that a second, independent method confirms. Level 3 would be a measurement, and no claim here has reached it.
+\begin{table}[htbp]\centering\small\caption{Evidence for the main claims.}\label{tab:status}
+\begin{tabularx}{\linewidth}{@{}lcXl@{}}\toprule Claim & Level & Evidence & Open test\\\midrule
+Reach, height, ranges & 2 & closed form, random poses, exact solids & T01, T02\\
+Mass & 1 & CAD volume, catalogue masses & T03\\
+Speed and torque & 2 & Python and C++ models, simulation & T04, T05\\
+Reducer life & 1 & catalogue formula & endurance run T17\\
+Natural frequencies & 1 & FEM and lumped model, two meshes & T06\\
+Weld life & 1 & FEM, rainflow, IIW curves & T18\\
+Bolted joints & 1 & VDI 2230 & T07\\
+Mechanical stops & 1 & Alexander formula, FEM & T08\\
+Stopping time & 2 & calculation, simulation & T09\\
+Holding with one brake & 2 & calculation, simulation & T10\\
+Repeatability & 1 & assumed scatter & T11\\
+Accuracy after calibration & 1 & Monte Carlo & T12\\
+Self-collision check & 2 & capsules against hulls & T13\\
+Safety functions & 1 & IEC 62061 with assumed values & T14\\
+Electrical protection, EMC & 1 & calculation & T15, T16\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Exact range check}\label{sec:range}
+The range check moves the exact solids of neighbouring bodies through the joint range in small steps and computes the common volume. It confirmed that all six joints are free over their full range and that the crush tubes touch first at the ends, between 2 and 4 degrees after the software limit. The earlier fault in the shoulder stop shows why the check uses solids. The convex hulls of the workspace study would have closed the gap in which the stop sits, so neighbouring bodies are excluded there.
+
+A static interference check of the assembly finds two overlaps. One is the timing belt with the teeth of its pulleys, the other is each screw with its thread. Both are intended in the model.
+
+\section{Faults found by checking}
+\Cref{tab:faults} is a list of faults that the checks found in earlier versions. I include it because the method is only worth something if it finds real mistakes.
+\begin{table}[htbp]\centering\small\caption{Faults found and corrected.}\label{tab:faults}
+\begin{tabularx}{\linewidth}{@{}XXl@{}}\toprule Fault & Correction & Found by\\\midrule
+Beam model predicted a first mode one third too high & finite element compliance of the hubs in the model, thicker flanges & FEM\\
+Screw patterns of two reducer flanges copied wrongly & patterns read again from the drawings of the maker & drawing review\\
+Shoulder stop in the path of the upper arm & new stop at the bottom of the turret & range check\\
+Elbow stop touched before the software limit & tilted tubes & range check\\
+Two welds with less than 8,000\,h of life & hub nose longer, weld moved & fatigue check\\
+Three stop brackets close to or above the proof stress & gusset, deeper root & FEM of the stop\\
+Base stop above the momentary torque of the reducer & thinner tube, crush test per batch & stop calculation\\
+Collision check refused the stretched pose & finer capsules, two wrist pairs left out & unit test\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Test plan}
+The test plan is a separate document with 18 tests. Factory tests need no camera and no fence. Site tests check the base, the safety functions and the performance to ISO 9283. Each test has a pass criterion from this thesis. Three of them should come first, because they decide whether the design needs another round.
+\begin{enumerate}
+\item T06, the natural frequencies by impact test. If the first mode is below 6\,Hz, the jerk time has to change, and the residual vibration will grow.
+\item T09, the stopping time and angle of J1 to J3 with full load. The values go into the user information and the safety file.
+\item T11, the repeatability. It is the least certain number of this work.
+\end{enumerate}
+
+\section{Reproducing the numbers}
+The whole calculation runs with one command and takes about ten minutes on a laptop. It writes a log and result files, from which the tables and numbers of this text are generated. About \V{loc.py} lines of Python make up the calculation, the CAD model and the drawings. Whoever changes a wall thickness in the CAD file gets a new thesis with new numbers, and a build error if a safety function no longer reaches its level.

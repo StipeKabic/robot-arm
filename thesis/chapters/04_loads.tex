@@ -1,0 +1,31 @@
+\chapter{Loads and reference duty}\label{ch:loads}
+\section{Dynamic model}
+The equation of motion of the rigid arm on the output side of the reducers is
+\begin{equation}\vect\tau=\mat M(\vect q)\ddot{\vect q}+\vect c(\vect q,\dot{\vect q})+\vect g(\vect q)+\operatorname{diag}(J_{R,1},\dots,J_{R,6})\,\ddot{\vect q}.\label{eq:eom}\end{equation}
+The recursive Newton--Euler method \cite{luh,featherstone} evaluates it. The outward sweep collects velocities and accelerations of the bodies, the inward sweep collects forces and moments. The implementation works on arrays, so one call returns joint torques and complete joint wrenches for thousands of samples. The wrenches are needed later for bearings, screws and stress.
+
+The rotor inertia of a motor, reflected through the ratio, is
+\begin{equation}J_{R,j}=i_j^2\left(J_{\text{motor}}+J_{\text{gear}}+J_{\text{brake}}+J_{\text{shaft}}\right)_j .\end{equation}
+For J1 this gives \V{JR.j1}\,kg\,m\textsuperscript{2}, for J2 \V{JR.j2}\,kg\,m\textsuperscript{2}. These are not small. A high ratio lowers the motor torque that holds the arm and at the same time raises the torque that accelerates the motor itself.
+
+\section{Friction and efficiency}
+The motor torque depends on the direction of the power flow,
+\begin{equation}\tau_m=\begin{cases}\tau/(i\,\eta)&\tau\dot q\geq0\\ \tau\,\eta/i&\tau\dot q<0.\end{cases}\end{equation}
+I use $\eta=0.80$ for the cycloidal and 0.70 for the strain wave reducers. Both are at the low end of the catalogue curves at room temperature, and cold grease can lower them further. The warm-up programme in the maintenance manual exists for that reason.
+
+\section{Motion law}
+Each move is synchronised, so all axes start and stop together. The path parameter $s(t)$ from 0 to 1 follows a seven-phase curve with limited jerk \cite{biagiotti}. The slowest axis sets the largest speed and acceleration of $s$,
+\begin{equation}\dot s_{\max}=\min_j\frac{\dot q_{\max,j}}{|\Delta q_j|},\qquad \ddot s_{\max}=\min_j\frac{\ddot q_{\max,j}}{|\Delta q_j|},\qquad \dddot s_{\max}=\frac{\ddot s_{\max}}{t_J}.\end{equation}
+The jerk phase lasts $t_J=0.15$\,s. \Cref{sec:jerk} shows that this value cancels the first vibration mode. The accelerations in \cref{tab:joints} were found by trial. They are the largest values that keep the lighter motor on J1 and the smaller frame size on J4 to J6.
+
+\section{Reference duty}
+Life and heating need a duty cycle, and the brief has none. I built one from twelve poses that cover low and high, near and far, folded and stretched, straight and bent wrist. The arm visits all of them at full programmed speed and rests 0.9\,s at each. One round takes \V{p.cycle}\,s and \cref{fig:duty} shows it. This is harder than filming, where most moves are slow and the arm waits between takes. It is meant as an upper bound for average use.
+\figfloat{.92}{duty}{Position and speed of all joints over one round of the reference duty.}
+
+The duty is not enough for peak loads, so a second set of 62 single moves runs every joint alone at full speed in five wrist and elbow poses and both directions, and adds two whip moves in which J2 and J3 accelerate together. A third set of 6,000 random static poses gives the largest holding torques.
+
+One load case deserves a mention because the earlier concept missed it. With J5 at 90\dg, the payload hangs beside the J4 axis with a lever of 300\,mm. The holding torque of J4 then rises to \V{G.j4}\,Nm. In the straight pose it is only 4\,Nm. Sizing J4 on the straight pose would have picked a reducer that is far too small.
+
+\section{Joint torques}
+\Cref{fig:torque} shows the torque of the six joints. At J2 and J3 gravity dominates, at J1 only inertia acts, and at the wrist both are of the same size. The largest torques of all load cases are \V{T.j1}, \V{T.j2} and \V{T.j3}\,Nm for the main axes and \V{T.j4}, \V{T.j5} and \V{T.j6}\,Nm for the wrist.
+\figfloat{.95}{torque}{Joint torques on the output side over the reference duty with the final masses. The dashed line is the largest value of all load cases, including the single-axis moves.}

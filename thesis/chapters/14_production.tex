@@ -1,0 +1,29 @@
+\chapter{Manufacturing, assembly and cost}\label{ch:prod}
+\section{Documents}
+The package contains \V{n.step} STEP parts, one STEP assembly, STL meshes, \V{n.sheets} drawing sheets and a parts list with \V{bom.n} positions. The STEP file is the master for the shape. The drawing gives what a STEP file cannot carry, that is fits, position tolerances, threads, surface, heat treatment and inspection. Every surface without its own tolerance has a profile tolerance of 0.2\,mm to the datum system. This splits the work sensibly, because a milling shop programs from the solid anyway.
+\begin{figure}[htbp]\centering\includegraphics[width=.98\linewidth,page=1]{../../manufacturing/KR12-2000_drawings.pdf}\caption{General arrangement, first sheet of the drawing set.}\label{fig:ga}\end{figure}
+
+\section{Critical features}
+Few dimensions decide whether the arm works. \Cref{tab:crit} lists them. They are inspected on a coordinate measuring machine, and the report goes into the machine file.
+\begin{table}[htbp]\centering\small\caption{Features with tight tolerances.}\label{tab:crit}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule Part & Feature & Reason\\\midrule
+KR-101 & reducer pilot Ø160 H7, coaxial with the motor seat within 0.03\,mm & pinion runout\\
+KR-201 & J2 seat perpendicular to the J1 face within 0.03\,mm over 200\,mm & J1 and J2 at a right angle\\
+KR-301 & J2 and J3 seats parallel within 0.03\,mm, machined in one set-up after welding & parallel main axes\\
+KR-401 & J4 seat perpendicular to the J3 face & wrist centre\\
+KR-501 & J4 and J5 axes intersect within 0.05\,mm & spherical wrist\\
+KR-103, 203, 303 & pinion runout below 0.02\,mm to the brake seat & noise, tooth load\\
+KR-603 & centring bore runout 0.03\,mm to J6 & camera interface\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Welding}
+The two links are welded by a shop with certification to ISO 3834-2. Sequence matters. The rough-machined forgings are welded to the box or tube, the seam is tested, the part is relieved by vibration, and only then are the hub seats finished in one clamping. Heat straightening is forbidden because it would soften the material. A welded test piece with the same section goes with each batch and is cut for a macro section and a tensile test.
+
+\section{Assembly}
+The arm is assembled from the base outwards with J2 vertical, which keeps the loads on the crane small. The manual contains the full sequence. The steps that need special care are the shimless setting of the pinion depth, the running-in of each brake with 20 stops, and the filling of the reducers with grease in the correct orientation. Every screw has a tightening torque from the calculation (\cref{tab:torque} in the appendix), and the fitter signs for each group.
+
+\section{Cost}
+\begin{table}[htbp]\centering\caption{Budget for one prototype.}\label{tab:cost}\fitbox{\tabin{cost}}\end{table}
+One prototype costs about \V{cost}\,EUR (\cref{tab:cost}). All prices are my estimates without quotations, with an uncertainty of about 30\,\%. The electrical part is large because safe drives and an industrial PC cost the same whether the arm weighs 50 or 500\,kg. Development, tooling and conformity assessment are not included.
+
+For a small series the milled parts of the turret and the wrist could be cast. The upper arm would profit from an extruded profile with thicker corners.

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Full pipeline, from the CAD model to the PDFs. Results go to out/. Needs macOS with clang, a TeX distribution and the Python packages in requirements.txt.
+set -e; cd "$(dirname "$0")"; P=${PYTHON:-.venv/bin/python}; export OMP_NUM_THREADS=4; q() { grep -v C_CONTIG || true; }; step() { printf '%s  %s\n' "$(date +%H:%M:%S)" "$1"; }; mkdir -p out
+step "native tools and controller"; clang++ -O3 -std=c++17 -o tools/raster tools/raster.cpp; clang++ -O3 -std=c++17 -o tools/spsolve tools/spsolve.cpp -framework Accelerate
+step "mass properties and design checks"; $P -m cad.massprops > out/massprops.txt; $P -m arm.design > out/design.txt; $P -m arm.tradeoff > out/tradeoff.txt; $P -m cad.check > out/check.txt; $P validation/limits.py > out/limits.txt
+step "finite elements"; rm -f out/fem_*.pkl; $P -m fem.parts 2.0 2>&1 | q > out/fem.log; $P -m fem.parts 1.4 2>&1 | q >> out/fem.log; $P -m fem.report > out/fem_report.txt; $P -m arm.mech > out/mech.txt; $P -m fem.stops 2>&1 | q > out/fem_stops.txt; $P -m fem.fatigue > out/fatigue.txt
+step "energy, accuracy, safety, electrical, parts list"; $P -m arm.energy > out/energy.txt; $P validation/accuracy.py > out/accuracy.txt; $P -m safety.calc > out/safety.txt; $P -m electrical.calc > out/electrical.txt; $P -m manufacturing.bom > out/bom.txt
+step "controller build and tests"; $P tools/export_model.py; $P tools/capsules.py; sh control/build.sh; control/build/test_core control/test/reference.txt > out/ctest.txt; control/build/test_san control/test/reference.txt >> out/ctest.txt; control/build/test_adapter > out/adapter.txt; control/build/test_adapter_tsan >> out/adapter.txt
+step "workspace and simulation"; $P validation/workspace.py > out/workspace.txt; $P tools/capsules.py validate > out/capsules.txt; $P -m sim.model > out/simmodel.txt; $P -m sim.sil > out/sil.txt; $P -m sim.sil ablation > out/sil_abl.txt; $P tools/export_sim.py > out/export_sim.txt; $P -m pytest -q tests > out/pytest.txt
+step "CAD export, drawings, circuit diagrams"; $P -m cad.export > out/export.txt 2>&1; $P -m cad.service > out/service.txt; $P -m manufacturing.sheets > out/sheets.txt; $P -m electrical.schematic > out/schematic.txt
+step "figures, tables, PDFs"; $P thesis/figures.py > out/figures.txt 2>&1; $P tools/gen_tex.py; sh thesis/build.sh; sh docs/build.sh; step "done"

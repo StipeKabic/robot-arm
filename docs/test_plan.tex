@@ -1,0 +1,51 @@
+\documentclass[10pt,a4paper]{article}\usepackage{krdoc}
+\renewcommand{\doctitle}{Test plan}\renewcommand{\docno}{KR-D02}
+\newcommand{\test}[5]{\subsection*{#1\quad #2}\addcontentsline{toc}{subsection}{#1\quad #2}\begin{tabularx}{\linewidth}{@{}p{22mm}X@{}}\toprule Purpose & #3\\Method & #4\\Pass & #5\\Result & \sign\hfill Date, name \sign\\\bottomrule\end{tabularx}\par\medskip}
+\begin{document}
+\cover{Test plan}{Eighteen tests turn the calculated values of the thesis into measured ones. T01 to T13 and T15 are factory tests, T14 is repeated on site, T16 needs an EMC laboratory, T17 and T18 run on test rigs. Every pass value comes from the calculation. A failed test means that either the machine or the calculation is wrong, and both possibilities have to be checked.}
+
+\section{Order and conditions}
+Tests with a risk of damage come late. The order is T15, T07, T03, T02, T01, T10, T14 with the drives at reduced speed, then T04, T05, T06, T09, T13, T11, T12 and T08 as the last one. Nobody stands inside the fence at more than 250\,mm/s. The payload is a steel block of 12.0\,$\pm$\,0.05\,kg with its centre of gravity 150\,mm in front of the flange and 30\,mm off axis. Temperature 20\,$\pm$\,3\,\dg C, warm-up 30 minutes, unless the test says otherwise.
+
+Measuring equipment: laser tracker (0.02\,mm), crane scale (0.1\,kg), impact hammer with two acceleration sensors, torque wrench with record, insulation and loop tester, stopwatch function of the drives, high-speed camera with 500 images per second or more.
+
+Three tests decide whether the design needs another round. These are T06, T09 and T11. Do them as early as the order allows.
+
+\section{Geometry and mass}
+\test{T01}{Reach and height}{Requirements R3 and R4.}{Measure the flange centre with the tracker in the zero pose and with the arm vertical.}{Horizontal 1998\,mm and vertical 3200\,mm, each $\pm$5\,mm. The stretched arm sags by about \V{sag.str}\,mm with 12\,kg.}
+\test{T02}{Joint ranges and stops}{Free movement in the full range, distance to the mechanical stops.}{Move each joint alone at 5\,\% speed to the software limit, then by hand box with the limit disabled until the stop touches.}{No contact and no cable strain inside the range. Contact within $\pm$0.5\,\dg\ of the last column of \cref{tab:tj}.}
+\begin{table}[H]\centering\caption{Joint data.}\label{tab:tj}\fitbox{\tabin{joints}}\end{table}
+\test{T03}{Mass}{Requirements R5 and R6.}{Weigh the arm with cables, grease and screws before it goes on the pedestal. Weigh the pedestal alone.}{Arm at most 104.0\,kg (calculated \V{m.arm}\,kg), total at most 292\,kg (calculated \V{m.tot}\,kg).}
+
+\section{Speed, torque, vibration}
+\test{T04}{Speed}{Requirements R7 to R12.}{Move each joint through 90\,\dg\ or more at 100\,\% with 12\,kg. Read the speed from the encoder at 1\,kHz.}{Within 1\,\% of 28.17, 24.33, 28.17, 34.33, 38.00 and 70.00\,rpm. No following error, no drive warning.}
+\test{T05}{Torque and heat}{Drive loads and motor heating.}{Record currents over ten rounds of the reference duty. Then run the duty until the motor temperatures are stable, about four hours.}{Peak torque of J1 to J6 below the catalogue peak, rms torque within 15\,\% of the calculated value, motor temperature model below 80\,\% of its trip level.}
+\test{T06}{Natural frequencies}{First modes, input for the jerk time.}{Impact test with sensors at the flange. Arm stretched with 12\,kg, then vertical. Drives in position control, then with closed brakes.}{First mode of the stretched arm at least 6.0\,Hz (calculated \V{f.s1}\,Hz), vertical at least 6.7\,Hz (calculated \V{f.v1}\,Hz). Set the jerk time to the period of the measured first mode. Below 6.0\,Hz look for a loose or soft joint first.}
+\test{T07}{Bolted joints}{Preload after settling.}{After 24 hours and again after ten hours of duty, check two screws of each group with the torque wrench in the tightening direction.}{No turn at 90\,\% of the tightening torque.}
+
+\section{Stopping and holding}
+\test{T08}{Mechanical stops}{Energy absorption by the crush tubes and pads.}{First crush three tubes of each batch in a press. Then drive J1 to J3 into the stop at 33\,\% and 66\,\% speed on the machine with the software limits disabled, without camera. The hit at 100\,\% belongs on a rig with a spare reducer.}{Mean crush force within $\pm$7\,\% of the drawing value. Stroke below 72\,\% of the tube length. No crack in the posts (dye test), backlash unchanged within 0.5 arcmin.}
+\test{T09}{Stopping time and angle}{Values for user information and safety distance.}{Emergency stop from 33, 66 and 100\,\% speed with 0, 6 and 12\,kg in the worst pose, J1 to J3 with stop category 1 and 0. Ten repetitions for the largest value. High-speed camera on the flange as independent proof.}{All values below \cref{tab:tstop}. Category 1 finished before the timer of \V{sd.ss1}\,s. If a value is higher, repeat the calculation of the fence.}
+\begin{table}[H]\centering\caption{Calculated bounds at full speed with 12\,kg.}\label{tab:tstop}\fitbox{\tabin{stopping}}\end{table}
+\test{T10}{Holding with one brake}{Requirement A5.}{Stretched arm with 12\,kg, stand 20\,mm below the wrist. Release the external brake alone, then the motor brake alone, on J2 and J3 for 60\,s each. Then load each closed brake with 1.3 times the static torque from the drive.}{The flange moves by less than 0.5\,mm. The rotor does not turn in the 1.3 test.}
+
+\section{Accuracy}
+\test{T11}{Repeatability}{Requirement A6, ISO 9283.}{Five points P1 to P5 in the test cube, 30 cycles at 100\,\% speed with 12\,kg, laser tracker after 1\,s of settling.}{Pose repeatability RP at most 0.15\,mm at every point (estimate \V{rp.min} to \V{rp.max}\,mm).}
+\test{T12}{Accuracy and calibration}{Absolute accuracy.}{Measure 60 poses, identify the kinematic parameters, then measure 40 other poses.}{Mean error after calibration at most 0.25\,mm, largest at most 0.6\,mm (calculated \V{acc.cal.mean} and \V{acc.cal.max}\,mm).}
+
+\section{Controller and safety}
+\test{T13}{Collision check and payload check}{Requirement A7.}{Command the 20 poses in \texttt{control/test/collision\_poses.csv} that must be refused and the 20 near misses at reduced speed. A pose is reached from a free pose with the arm upright. Enter 0, 6 and 20\,kg with 12\,kg mounted.}{All 20 forbidden poses are refused without movement. The smallest real gap in the near misses is at least 15\,mm. The entries of 0, 6 and 20\,kg are refused.}
+\test{T14}{Safety functions}{Validation to ISO 13849-2.}{Test each function of \cref{tab:sf} with the real sensor. Then simulate faults, one open channel, one short between channels, one missing brake signal and one lost EtherCAT frame.}{Every function reacts as described. Each simulated fault leads to a stop or prevents the restart. The checksum of the safety project is in the protocol.}
+{\setstretch{1}\tabin{sf}}
+\test{T15}{Electrical tests}{IEC 60204-1, before the first switch-on.}{Continuity of the protective conductor with 10\,A. Insulation 500\,V DC with drives disconnected. Loop impedance at the socket. Residual voltage after switching off.}{Continuity below 0.1\,$\Omega$ to each arm part, insulation above 1\,M$\Omega$, loop impedance below 1.44\,$\Omega$, DC link below 60\,V within the time on the label.}
+\test{T16}{Electromagnetic compatibility}{Emission and immunity with a camera nearby.}{Laboratory test of cabinet and arm to IEC 61800-3 category C3 and to the immunity levels for industry. Record video with the camera during full-speed moves.}{Limits kept. No visible or audible disturbance in the recording.}
+
+\section{Life}
+\test{T17}{Endurance}{Reducer, belt and cable life.}{Reference duty with 12\,kg for 500\,h. This is 1/40 of the design life of \V{fat.n} million rounds. Measure backlash, friction and repeatability every 100\,h. Separate cable rig with 2 million torsion cycles for J4 and J6.}{Backlash of J1 to J3 grows by less than 0.3 arcmin. Repeatability stays inside T11. No broken strand and no change of the shield resistance above 20\,\%.}
+\test{T18}{Weld samples}{Weld quality and fatigue class.}{One test piece per batch with the section of the real weld. Macro section, tensile test, bending test. For the first batch six samples in four-point bending at constant amplitude.}{Full penetration, tensile strength at least 180\,MPa across the weld, all six samples above the S--N curve FAT\,28 for 95\,\% survival.}
+
+\section{Release}
+The prototype is released for use by its own team when T01 to T15 are passed and the safety file is signed. A sale needs all eighteen tests, the conformity assessment and the EU declaration of conformity.
+
+\begin{tabular}{@{}lll@{}}\toprule Role & Name & Date, signature\\\midrule Design & \sign & \sign\\Test & \sign & \sign\\Safety & \sign & \sign\\\bottomrule\end{tabular}
+\end{document}

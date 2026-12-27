@@ -1,0 +1,326 @@
+[
+ {
+  "file": "step/C-101.step",
+  "no": "C-101",
+  "name": "Reducer J1 Nabtesco RV-60N-145.61",
+  "body": "base_J1_stator"
+ },
+ {
+  "file": "step/KR-101.step",
+  "no": "KR-101",
+  "name": "J1 housing",
+  "body": "base_J1_stator"
+ },
+ {
+  "file": "step/KR-102.step",
+  "no": "KR-102",
+  "name": "J1 motor plate",
+  "body": "base_J1_stator"
+ },
+ {
+  "file": "step/C-111.step",
+  "no": "C-111",
+  "name": "Servomotor J1 AM8041-1E.. with brake",
+  "body": "base_J1_stator"
+ },
+ {
+  "file": "step/C-121.step",
+  "no": "C-121",
+  "name": "Safety brake J1 INTORQ BFK458-08, 8 Nm",
+  "body": "base_J1_stator"
+ },
+ {
+  "file": "step/KR-103.step",
+  "no": "KR-103",
+  "name": "J1 input shaft with pinion m1.25 z13",
+  "body": "base_J1_stator"
+ },
+ {
+  "file": "step/KR-111.step",
+  "no": "KR-111",
+  "name": "Crush tube J1, 27x2.5x47",
+  "body": "base_J1_stator"
+ },
+ {
+  "file": "step/KR-001.step",
+  "no": "KR-001",
+  "name": "Pedestal weldment",
+  "body": "pedestal"
+ },
+ {
+  "file": "step/C-102.step",
+  "no": "C-102",
+  "name": "Reducer J2 Nabtesco RV-125N-145.61",
+  "body": "turret"
+ },
+ {
+  "file": "step/KR-201.step",
+  "no": "KR-201",
+  "name": "Turret (shoulder housing)",
+  "body": "turret"
+ },
+ {
+  "file": "step/KR-211.step",
+  "no": "KR-211",
+  "name": "Crush tube J2, 20x2.4x36",
+  "body": "turret"
+ },
+ {
+  "file": "step/KR-204.step",
+  "no": "KR-204",
+  "name": "Neck cover",
+  "body": "turret"
+ },
+ {
+  "file": "step/KR-202.step",
+  "no": "KR-202",
+  "name": "J2 motor plate",
+  "body": "turret"
+ },
+ {
+  "file": "step/C-112.step",
+  "no": "C-112",
+  "name": "Servomotor J2 AM8044-1J.. with brake",
+  "body": "turret"
+ },
+ {
+  "file": "step/C-122.step",
+  "no": "C-122",
+  "name": "Safety brake J2 INTORQ BFK458-12, 18 Nm",
+  "body": "turret"
+ },
+ {
+  "file": "step/KR-203.step",
+  "no": "KR-203",
+  "name": "J2 input shaft with pinion m1.5 z13",
+  "body": "turret"
+ },
+ {
+  "file": "step/C-103.step",
+  "no": "C-103",
+  "name": "Reducer J3 Nabtesco RV-42N-164.07",
+  "body": "upper_arm"
+ },
+ {
+  "file": "step/KR-301.step",
+  "no": "KR-301",
+  "name": "Upper arm weldment",
+  "body": "upper_arm"
+ },
+ {
+  "file": "step/KR-311.step",
+  "no": "KR-311",
+  "name": "Crush tube J3, 10x1.5x28",
+  "body": "upper_arm"
+ },
+ {
+  "file": "step/KR-302.step",
+  "no": "KR-302",
+  "name": "J3 motor plate",
+  "body": "upper_arm"
+ },
+ {
+  "file": "step/KR-304.step",
+  "no": "KR-304",
+  "name": "Shoulder hub cover",
+  "body": "upper_arm"
+ },
+ {
+  "file": "step/C-113.step",
+  "no": "C-113",
+  "name": "Servomotor J3 AM8041-1E.. with brake",
+  "body": "upper_arm"
+ },
+ {
+  "file": "step/C-123.step",
+  "no": "C-123",
+  "name": "Safety brake J3 INTORQ BFK458-08, 5 Nm",
+  "body": "upper_arm"
+ },
+ {
+  "file": "step/KR-303.step",
+  "no": "KR-303",
+  "name": "J3 input shaft with pinion m1 z13",
+  "body": "upper_arm"
+ },
+ {
+  "file": "step/KR-305.step",
+  "no": "KR-305",
+  "name": "Clamp ring shoulder",
+  "body": "upper_arm"
+ },
+ {
+  "file": "step/KR-401.step",
+  "no": "KR-401",
+  "name": "Forearm weldment",
+  "body": "forearm"
+ },
+ {
+  "file": "step/KR-404.step",
+  "no": "KR-404",
+  "name": "Elbow hub cover",
+  "body": "forearm"
+ },
+ {
+  "file": "step/C-104.step",
+  "no": "C-104",
+  "name": "Reducer J4 Harmonic Drive CSG-25-100-2UH",
+  "body": "forearm"
+ },
+ {
+  "file": "step/KR-402.step",
+  "no": "KR-402",
+  "name": "J4 carrier ring",
+  "body": "forearm"
+ },
+ {
+  "file": "step/KR-411.step",
+  "no": "KR-411",
+  "name": "Stop pin J4",
+  "body": "forearm"
+ },
+ {
+  "file": "step/KR-403.step",
+  "no": "KR-403",
+  "name": "J4 motor adapter",
+  "body": "forearm"
+ },
+ {
+  "file": "step/C-114.step",
+  "no": "C-114",
+  "name": "Servomotor J4 AM8021-1D.. with brake",
+  "body": "forearm"
+ },
+ {
+  "file": "step/KR-405.step",
+  "no": "KR-405",
+  "name": "Clamp ring elbow",
+  "body": "forearm"
+ },
+ {
+  "file": "step/KR-511.step",
+  "no": "KR-511",
+  "name": "Stop pin J5",
+  "body": "wrist"
+ },
+ {
+  "file": "step/KR-412.step",
+  "no": "KR-412",
+  "name": "PUR stop pad J4",
+  "body": "wrist"
+ },
+ {
+  "file": "step/KR-501.step",
+  "no": "KR-501",
+  "name": "Wrist body",
+  "body": "wrist"
+ },
+ {
+  "file": "step/C-105.step",
+  "no": "C-105",
+  "name": "Reducer J5 Harmonic Drive CSG-25-100-2UH",
+  "body": "wrist"
+ },
+ {
+  "file": "step/KR-502.step",
+  "no": "KR-502",
+  "name": "J5 bearing housing",
+  "body": "wrist"
+ },
+ {
+  "file": "step/KR-503.step",
+  "no": "KR-503",
+  "name": "J5 input shaft",
+  "body": "wrist"
+ },
+ {
+  "file": "step/C-131.step",
+  "no": "C-131",
+  "name": "Ball bearing 6001-2RS, J5 input",
+  "body": "wrist"
+ },
+ {
+  "file": "step/C-132.step",
+  "no": "C-132",
+  "name": "Timing pulley HTD 5M-28T-9 bore 12",
+  "body": "wrist"
+ },
+ {
+  "file": "step/C-133.step",
+  "no": "C-133",
+  "name": "Timing pulley HTD 5M-28T-9 bore 9",
+  "body": "wrist"
+ },
+ {
+  "file": "step/C-134.step",
+  "no": "C-134",
+  "name": "Timing belt HTD 375-5M-9",
+  "body": "wrist"
+ },
+ {
+  "file": "step/KR-504.step",
+  "no": "KR-504",
+  "name": "J5 motor bracket (belt tension slots)",
+  "body": "wrist"
+ },
+ {
+  "file": "step/C-115.step",
+  "no": "C-115",
+  "name": "Servomotor J5 AM8021-1D.. with brake",
+  "body": "wrist"
+ },
+ {
+  "file": "step/KR-505.step",
+  "no": "KR-505",
+  "name": "Belt cover",
+  "body": "wrist"
+ },
+ {
+  "file": "step/C-106.step",
+  "no": "C-106",
+  "name": "Reducer J6 Harmonic Drive CSG-17-50-2UH",
+  "body": "J6_unit"
+ },
+ {
+  "file": "step/KR-611.step",
+  "no": "KR-611",
+  "name": "Stop pin J6",
+  "body": "J6_unit"
+ },
+ {
+  "file": "step/KR-512.step",
+  "no": "KR-512",
+  "name": "PUR stop pad J5",
+  "body": "J6_unit"
+ },
+ {
+  "file": "step/KR-601.step",
+  "no": "KR-601",
+  "name": "J6 housing",
+  "body": "J6_unit"
+ },
+ {
+  "file": "step/KR-602.step",
+  "no": "KR-602",
+  "name": "J6 motor adapter",
+  "body": "J6_unit"
+ },
+ {
+  "file": "step/C-116.step",
+  "no": "C-116",
+  "name": "Servomotor J6 AM8021-1D.. with brake",
+  "body": "J6_unit"
+ },
+ {
+  "file": "step/KR-612.step",
+  "no": "KR-612",
+  "name": "PUR stop pad J6",
+  "body": "flange"
+ },
+ {
+  "file": "step/KR-603.step",
+  "no": "KR-603",
+  "name": "Tool flange ISO 9409-1-63-4-M6",
+  "body": "flange"
+ }
+]

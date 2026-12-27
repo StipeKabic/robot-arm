@@ -1,0 +1,65 @@
+\begin{titlepage}\centering
+{\large \fillin{University}\par}\vspace{2mm}{\large \fillin{Faculty and study programme}\par}
+\vspace{26mm}{\Large Master's thesis\par}\vspace{12mm}
+{\LARGE\bfseries Design of a six-axis robotic camera arm with a closed mass, stiffness and safety budget\par}
+\vspace{10mm}{\large\foreignlanguage{croatian}{Projektiranje šesteroosne robotske ruke za kameru sa zatvorenom bilancom mase, krutosti i sigurnosti}\par}
+\vspace{12mm}\includegraphics[width=.50\linewidth]{hero}\par
+\vfill\begin{tabular}{@{}ll@{}}Author & \fillin{Name and surname}\\ Mentor & \fillin{Title, name and surname}\\ Place and year & \fillin{City}, 2026\end{tabular}
+\end{titlepage}
+\chapter*{Statement of originality}\addcontentsline{toc}{chapter}{Statement of originality}
+I declare that I wrote this thesis myself and that all sources are cited. \fillin{Adapt this statement to the wording of the faculty.}
+
+An AI assistant (Claude Code by Anthropic) was used to write the calculation programs, the CAD scripts, the controller source code, the drawings and drafts of the text. \fillin{State which parts you checked, how you checked them, and follow the rules of the faculty on the use of generative AI. Delete this note before submission.}
+
+The numbers in this thesis come from calculation and simulation. No prototype was built, and no measured value is reported anywhere in the text.
+
+\vspace{14mm}\noindent\begin{tabular}{@{}p{60mm}p{20mm}p{60mm}@{}}\hrulefill&&\hrulefill\\ Place and date&&Signature\end{tabular}
+\chapter*{Abstract}\addcontentsline{toc}{chapter}{Abstract}
+This thesis designs a six-axis robotic arm that carries a 12\,kg camera head at a reach of 1998\,mm and a height of 3200\,mm. The brief limits the arm to 104\,kg and the whole machine to 292\,kg, and it fixes the speed of every axis. An earlier concept for the same brief weighed 144\,kg and 406\,kg.
+
+The mass problem is solved by an order of calculation. The torque in a joint depends only on the bodies further out, and the reducer and motor of that joint are mounted on the next body further in. One pass from the tool flange to the base therefore selects all six drivetrains from catalogue parts without a loop over the total mass. The mass that is left is then spent where it raises the first natural frequency most.
+
+Finite element results of the seven structural parts are part of this loop. They feed the vibration model, the bolted joints, the fatigue check of the welds and the design of the mechanical stops. The checks found three faults in earlier versions of the design. A shoulder stop blocked the arm inside its working range, two welds were placed where they would have lasted less than 8,000 hours, and three stop brackets were too weak.
+
+The result is an arm of \V{m.arm}\,kg and a machine of \V{m.tot}\,kg. All catalogue limits are met with a largest utilisation of \V{u.maxd} on ratings with a design margin. The reducers last at least \V{life.min} hours at the reference duty. The first natural frequency is \V{f.s1}\,Hz with the arm stretched. A controller in C++ with closed-form inverse kinematics, jerk-limited motion, dynamic feedforward and a self-collision check was written and tested against an elastic simulation of the arm. The safety concept uses two brakes on each gravity-loaded main axis and nine safety functions.
+
+The package contains STEP models, 25 drawing sheets, a bill of materials, circuit diagrams, the controller, a safety file and test plans. It is complete enough to order parts and build a prototype. It is not a tested or certified machine.
+
+\medskip\noindent\textbf{Keywords:} robot arm, camera robot, drivetrain selection, cycloidal reducer, strain wave gear, finite element method, weld fatigue, jerk-limited motion, functional safety
+\begin{otherlanguage}{croatian}
+\chapter*{Sažetak}\addcontentsline{toc}{chapter}{Sažetak}
+U radu je projektirana šesteroosna robotska ruka koja nosi kameru mase 12\,kg na dosegu od 1998\,mm i visini od 3200\,mm. Projektni zadatak ograničava masu ruke na 104\,kg i ukupnu masu na 292\,kg te zadaje brzinu svake osi. Raniji koncept za isti zadatak imao je masu ruke 144\,kg i ukupnu masu 406\,kg.
+
+Problem mase riješen je redoslijedom proračuna. Moment u zglobu ovisi samo o tijelima koja su dalje od baze, a reduktor i motor tog zgloba pričvršćeni su na prethodno tijelo. Zato jedan prolaz od prirubnice alata do baze određuje svih šest pogona iz kataloških komponenti, bez iteracije po ukupnoj masi. Preostala masa troši se ondje gdje najviše podiže prvu vlastitu frekvenciju.
+
+Rezultati metode konačnih elemenata za sedam nosivih dijelova ulaze u model vibracija, proračun vijčanih spojeva, provjeru zamora zavara i proračun mehaničkih graničnika. Provjere su otkrile tri pogreške u ranijim inačicama. Graničnik ramena blokirao je ruku unutar radnog područja, dva su zavara bila na mjestu gdje bi izdržala manje od 8000 sati, a tri nosača graničnika bila su preslaba.
+
+Konačna masa ruke iznosi \V{m.arm}\,kg, a ukupna masa \V{m.tot}\,kg. Svi kataloški uvjeti su zadovoljeni. Prva vlastita frekvencija ispružene ruke iznosi \V{f.s1}\,Hz. Upravljački program u jeziku C++ sadrži analitičku inverznu kinematiku, gibanje s ograničenim trzajem, dinamičko predupravljanje i provjeru sudara, a ispitan je na elastičnom simulacijskom modelu. Sigurnosni koncept ima po dvije kočnice na prve tri osi i devet sigurnosnih funkcija.
+
+Dokumentacija omogućuje nabavu dijelova i izradu prototipa. Stroj nije izrađen, ispitan ni certificiran.
+
+\medskip\noindent\textbf{Ključne riječi:} robotska ruka, robot za kameru, izbor pogona, cikloidni reduktor, valni reduktor, metoda konačnih elemenata, zamor zavara, ograničenje trzaja, funkcijska sigurnost
+\input{chapters/00_prosireni}
+\end{otherlanguage}
+\tableofcontents\listoffigures\listoftables
+\chapter*{Symbols}\addcontentsline{toc}{chapter}{Symbols}
+{\small\begin{longtable}{@{}lll@{}}\toprule Symbol & Unit & Meaning\\\midrule\endhead\bottomrule\endfoot
+$\vect q,\dot{\vect q},\ddot{\vect q}$ & rad, rad/s, rad/s\textsuperscript{2} & joint position, speed, acceleration\\
+$\vect\tau$ & Nm & joint torque on the output side\\
+$\mat M(\vect q)$ & kg\,m\textsuperscript{2} & mass matrix\\
+$i_j,\ \eta_j$ & -- & ratio and efficiency of reducer $j$\\
+$J_{R,j}$ & kg\,m\textsuperscript{2} & rotor inertia reflected to the output side\\
+$a_2,d_4,d_6,h_2$ & m & link lengths and shoulder height\\
+$L_{10}$ & h & life reached by 90\,\% of the bearings or reducers\\
+$T_0, T_{S1}, T_{S2}$ & Nm & rated, acceleration and momentary torque of a cycloidal reducer\\
+$\mat K,\ \mat C$ & N/m, m/N & stiffness and compliance\\
+$f_1,f_2$ & Hz & natural frequencies\\
+$\Delta\sigma,\ \Delta\tau$ & MPa & stress ranges\\
+$D$ & -- & damage sum\\
+$F_M,F_A,F_K$ & N & preload, working load and required clamp load of a screw\\
+$t_J$ & s & duration of a jerk phase\\
+$T$ & s & stopping time in the safety distance\\
+PFH\textsubscript{d} & 1/h & probability of a dangerous failure per hour\\
+PL, PL\textsubscript{r} & -- & performance level reached and required\\
+\end{longtable}}
+\noindent Abbreviations: CoG centre of gravity, FEM finite element method, OCT one cable technology, SBC safe brake control, SBT safe brake test, SLP safely limited position, SLS safely limited speed, SS1 safe stop 1, STO safe torque off.
